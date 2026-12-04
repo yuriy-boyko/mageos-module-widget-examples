@@ -1,0 +1,41 @@
+<?php
+/**
+ * Example: Products. Repeatable rows with the product field of mage-os/module-advanced-widget (the row stores the
+ * product id) and a colorpicker field. Products that are disabled, not visible or not in this website are skipped.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Products $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$items = $block->getItems();
+if (!$items) {
+    return;
+}
+$heading = $block->getText('heading');
+$columns = (int)$block->getOption('columns', ['2', '3', '4', '5'], '4');
+?>
+<section class="mwe-products" style="--mwe-columns: <?= (int)$columns ?>">
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <ul class="mwe-products__grid">
+        <?php foreach ($items as $item): ?>
+            <?php /** @var \Magento\Catalog\Model\Product $product */ $product = $item['product']; ?>
+            <li class="mwe-product">
+                <a class="mwe-product__link" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                    <span class="mwe-product__media">
+                        <img class="mwe-product__image" src="<?= $escaper->escapeUrl((string)$product->getData('mageos_small_image')) ?>"
+                             alt="" loading="lazy">
+                        <?php if ($item['badge'] !== ''): ?>
+                            <span class="mwe-product__badge"
+                                  <?php if ($item['badge_color'] !== ''): ?>style="background: <?= $escaper->escapeHtmlAttr($item['badge_color']) ?>"<?php endif; ?>>
+                                <?= $escaper->escapeHtml($item['badge']) ?>
+                            </span>
+                        <?php endif; ?>
+                    </span>
+                    <span class="mwe-product__name"><?= $escaper->escapeHtml((string)$product->getName()) ?></span>
+                    <span class="mwe-product__price"><?= $escaper->escapeHtml($block->getPrice($product)) ?></span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>

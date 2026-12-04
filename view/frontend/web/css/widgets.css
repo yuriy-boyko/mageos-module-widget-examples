@@ -1,0 +1,781 @@
+/*
+ * Styles of the MageOS_WidgetExamples widgets. Plain CSS with mwe- class names, so they look the same with Hyvä
+ * (Tailwind) and Luma, and need no theme build. Change the look with the custom properties below, in the theme.
+ * Sizes are in em, relative to the theme's text size (Luma sets the root font size to 62.5%, so rem would be tiny).
+ */
+:root {
+    --mwe-accent: #1f2937;
+    --mwe-accent-contrast: #ffffff;
+    --mwe-radius: 6px;
+    --mwe-border: #e5e7eb;
+    --mwe-muted: #6b7280;
+    --mwe-space: 1em;
+}
+
+.mwe-visually-hidden {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.mwe-heading {
+    font-size: 1.5em;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0 0 calc(var(--mwe-space) * 1.25);
+}
+
+/* Button (links styled as buttons); reset first: themes style links and buttons in different ways */
+.mwe-button,
+.mwe-button:visited {
+    background: var(--mwe-accent);
+    border: 1px solid transparent;
+    border-radius: var(--mwe-radius);
+    color: var(--mwe-accent-contrast);
+    display: inline-block;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.25;
+    padding: .75em 1.5em;
+    text-decoration: none;
+    transition: opacity .15s ease;
+}
+
+.mwe-button:hover,
+.mwe-button:focus {
+    color: var(--mwe-accent-contrast);
+    opacity: .88;
+    text-decoration: none;
+}
+
+/* ------------------------------------------------------------------------------------------------ Hero banner */
+.mwe-banner {
+    align-items: center;
+    display: flex;
+    isolation: isolate;
+    margin: 0 0 calc(var(--mwe-space) * 2);
+    min-height: 420px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mwe-banner--small { min-height: 280px; }
+.mwe-banner--large { min-height: 600px; }
+.mwe-banner--screen { min-height: 100vh; }
+
+.mwe-banner__media,
+.mwe-banner__image {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+}
+
+.mwe-banner__media {
+    pointer-events: none;
+    z-index: -2;
+}
+
+.mwe-banner__image {
+    display: block;
+    max-width: none;
+    object-fit: cover;
+}
+
+.mwe-banner::after {
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+}
+
+.mwe-banner--light.mwe-banner--overlay-light::after { background: rgba(0, 0, 0, .2); }
+.mwe-banner--light.mwe-banner--overlay-medium::after { background: rgba(0, 0, 0, .4); }
+.mwe-banner--light.mwe-banner--overlay-strong::after { background: rgba(0, 0, 0, .6); }
+.mwe-banner--dark.mwe-banner--overlay-light::after { background: rgba(255, 255, 255, .25); }
+.mwe-banner--dark.mwe-banner--overlay-medium::after { background: rgba(255, 255, 255, .5); }
+.mwe-banner--dark.mwe-banner--overlay-strong::after { background: rgba(255, 255, 255, .7); }
+
+.mwe-banner__content {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    padding: calc(var(--mwe-space) * 2.5) calc(var(--mwe-space) * 1.5);
+    width: 100%;
+}
+
+.mwe-banner--light .mwe-banner__content { color: #ffffff; }
+.mwe-banner--dark .mwe-banner__content { color: #111827; }
+.mwe-banner--center { justify-content: center; text-align: center; }
+.mwe-banner--right { justify-content: flex-end; }
+
+.mwe-banner--light .mwe-button {
+    background: #ffffff;
+    color: #111827;
+}
+
+.mwe-banner__heading {
+    color: inherit;
+    font-size: clamp(1.75em, 4vw, 3em);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 var(--mwe-space);
+}
+
+.mwe-banner__text {
+    font-size: 1.125em;
+    line-height: 1.5;
+    margin: 0 0 calc(var(--mwe-space) * 1.5);
+}
+
+/* ------------------------------------------------------------------------------------------------ Sliders */
+.mwe-slider {
+    --mwe-per-view: 1;
+    --mwe-per-view-mobile: 1;
+    --mwe-gap: 0px;
+    --mwe-ratio: 16 / 9;
+    margin: 0 0 calc(var(--mwe-space) * 2);
+    position: relative;
+}
+
+.mwe-slider__track {
+    display: flex;
+    gap: var(--mwe-gap);
+    list-style: none;
+    margin: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.mwe-slider__track::-webkit-scrollbar { display: none; }
+
+.mwe-slider__track:focus-visible {
+    outline: 2px solid var(--mwe-accent);
+    outline-offset: 2px;
+}
+
+.mwe-slider__slide {
+    aspect-ratio: var(--mwe-ratio);
+    box-sizing: border-box;
+    flex: 0 0 calc((100% - (var(--mwe-per-view-mobile) - 1) * var(--mwe-gap)) / var(--mwe-per-view-mobile));
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    .mwe-slider__slide {
+        flex-basis: calc((100% - (var(--mwe-per-view) - 1) * var(--mwe-gap)) / var(--mwe-per-view));
+    }
+}
+
+.mwe-slider__link,
+.mwe-slide__link {
+    color: inherit;
+    display: block;
+    height: 100%;
+    text-decoration: none;
+}
+
+/* themes colour visited and hovered links (Luma: a:visited), the slide keeps its own colour */
+.mwe-slider .mwe-slider__link:is(:link, :visited, :hover, :active),
+.mwe-slider .mwe-slide__link:is(:link, :visited, :hover, :active) {
+    color: inherit;
+    text-decoration: none;
+}
+
+.mwe-slider__image {
+    display: block;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    width: 100%;
+}
+
+.mwe-slide__media { display: contents; }
+
+/* Arrows and dots: buttons fully reset, so the theme's button styles don't apply */
+.mwe-slider .mwe-slider__arrow,
+.mwe-slider .mwe-slider__dot {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.mwe-slider .mwe-slider__arrow {
+    align-items: center;
+    background: rgba(255, 255, 255, .9);
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+    color: #111827;
+    display: flex;
+    height: 44px;
+    justify-content: center;
+    position: absolute;
+    top: calc(50% - 22px - 14px);
+    transition: opacity .15s ease, background-color .15s ease;
+    width: 44px;
+    z-index: 2;
+}
+
+.mwe-slider .mwe-slider__arrow:hover { background: #ffffff; }
+.mwe-slider .mwe-slider__arrow--prev { left: 12px; }
+.mwe-slider .mwe-slider__arrow--next { right: 12px; }
+
+.mwe-slider .mwe-slider__arrow:disabled {
+    cursor: default;
+    opacity: .35;
+}
+
+.mwe-slider .mwe-slider__arrow:focus-visible,
+.mwe-slider .mwe-slider__dot:focus-visible {
+    outline: 2px solid var(--mwe-accent);
+    outline-offset: 2px;
+}
+
+.mwe-slider__dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    min-height: 12px;
+    padding-top: 16px;
+}
+
+.mwe-slider .mwe-slider__dot {
+    background: #d1d5db;
+    border-radius: 999px;
+    height: 10px;
+    transition: width .2s ease, background-color .2s ease;
+    width: 10px;
+}
+
+.mwe-slider .mwe-slider__dot.is-active {
+    background: var(--mwe-accent);
+    width: 24px;
+}
+
+.mwe-slider .mwe-slider__dot[hidden],
+.mwe-slider.is-static .mwe-slider__arrow,
+.mwe-slider.is-static .mwe-slider__dots { display: none; }
+
+/* Arrows sit in the middle of the slides, the dots below them */
+.mwe-slider:not(:has(.mwe-slider__dots)) .mwe-slider__arrow { top: calc(50% - 22px); }
+
+/* A slide of the advanced slider: image, overlay, caption */
+.mwe-slide {
+    --mwe-slide-color: #ffffff;
+    color: var(--mwe-slide-color);
+}
+
+.mwe-slide__overlay {
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+.mwe-slide__caption {
+    bottom: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    left: 0;
+    max-width: 560px;
+    padding: calc(var(--mwe-space) * 2);
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+/* room for the arrows next to the caption */
+@media (min-width: 768px) {
+    .mwe-slide__caption { padding-inline: 4.5em; }
+}
+
+.mwe-slide--center .mwe-slide__caption {
+    align-items: center;
+    left: 50%;
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+.mwe-slide--right .mwe-slide__caption {
+    align-items: flex-end;
+    left: auto;
+    right: 0;
+    text-align: right;
+}
+
+.mwe-slide__heading {
+    color: inherit;
+    font-size: clamp(1.25em, 2.5vw, 2.25em);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 .5em;
+}
+
+.mwe-slide__text {
+    color: inherit;
+    line-height: 1.5;
+    margin: 0 0 var(--mwe-space);
+}
+
+.mwe-slide .mwe-button { align-self: flex-start; }
+.mwe-slide--center .mwe-button { align-self: center; }
+.mwe-slide--right .mwe-button { align-self: flex-end; }
+
+/*
+ * Phones: an advanced slide becomes a card, with the image on top and the caption below it, so a long caption is never
+ * cut off. The overlay and the text colour are meant for text over the image, so the card uses its own colours.
+ * The arrows move next to the dots (a card has no fixed middle to put them in).
+ */
+@media (max-width: 767px) {
+    .mwe-slider--advanced {
+        --mwe-card-background: #f3f4f6;
+        --mwe-card-color: #111827;
+    }
+
+    .mwe-slider--advanced .mwe-slider__slide {
+        aspect-ratio: auto;
+        background: var(--mwe-card-background);
+        color: var(--mwe-card-color);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .mwe-slider--advanced .mwe-slide__link {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .mwe-slider--advanced .mwe-slide__media {
+        aspect-ratio: var(--mwe-ratio);
+        display: block;
+        flex: none;
+    }
+
+    .mwe-slider--advanced .mwe-slide__overlay { display: none; }
+
+    .mwe-slider--advanced .mwe-slide__caption,
+    .mwe-slider--advanced .mwe-slide--right .mwe-slide__caption {
+        align-items: flex-start;
+        flex: 1;
+        justify-content: flex-start;
+        left: auto;
+        max-width: none;
+        padding: 1.25em;
+        position: static;
+        right: auto;
+        text-align: left;
+        transform: none;
+    }
+
+    .mwe-slider--advanced .mwe-slide--center .mwe-slide__caption {
+        align-items: center;
+        text-align: center;
+    }
+
+    .mwe-slider--advanced .mwe-slide--right .mwe-button { align-self: flex-start; }
+
+    .mwe-slider--advanced .mwe-slide__heading { font-size: 1.25em; }
+
+    .mwe-slider--advanced .mwe-slide__text:last-child { margin-bottom: 0; }
+
+    /* controls row: ‹ dots › */
+    .mwe-slider--advanced .mwe-slider__dots {
+        align-items: center;
+        min-height: 44px;
+        padding: 12px 56px 0;
+    }
+
+    .mwe-slider.mwe-slider--advanced .mwe-slider__arrow {
+        bottom: 0;
+        box-shadow: none;
+        background: var(--mwe-card-background);
+        top: auto;
+    }
+
+    .mwe-slider.mwe-slider--advanced .mwe-slider__arrow--prev { left: 0; }
+    .mwe-slider.mwe-slider--advanced .mwe-slider__arrow--next { right: 0; }
+    .mwe-slider--advanced:not(:has(.mwe-slider__dots)):has(.mwe-slider__arrow) { padding-bottom: 56px; }
+}
+
+/* ------------------------------------------------------------------------------------------------ Video */
+.mwe-video {
+    --mwe-ratio: 16 / 9;
+    aspect-ratio: var(--mwe-ratio);
+    background: #111827;
+    border-radius: var(--mwe-radius);
+    margin: 0 0 calc(var(--mwe-space) * 2);
+    overflow: hidden;
+    position: relative;
+}
+
+.mwe-video__media,
+.mwe-video__poster {
+    border: 0;
+    display: block;
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+}
+
+video.mwe-video__media { object-fit: cover; }
+.mwe-video--background video.mwe-video__media { pointer-events: none; }
+
+.mwe-video__poster {
+    color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.mwe-video__image {
+    display: block;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    width: 100%;
+}
+
+.mwe-video__title {
+    background: linear-gradient(rgba(0, 0, 0, .65), transparent);
+    box-sizing: border-box;
+    color: #ffffff;
+    font-size: 1.05em;
+    font-weight: 600;
+    left: 0;
+    padding: 1em 1.25em 2.5em;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.mwe-video__play {
+    align-items: center;
+    background: rgba(17, 24, 39, .8);
+    border-radius: 50%;
+    color: #ffffff;
+    display: flex;
+    height: 72px;
+    justify-content: center;
+    left: calc(50% - 36px);
+    position: absolute;
+    top: calc(50% - 36px);
+    transition: transform .15s ease, background-color .15s ease;
+    width: 72px;
+}
+
+.mwe-video__play svg { margin-left: 4px; }
+
+.mwe-video__poster:hover .mwe-video__play,
+.mwe-video__poster:focus-visible .mwe-video__play {
+    background: var(--mwe-accent);
+    transform: scale(1.06);
+}
+
+.mwe-video__poster:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -6px;
+}
+
+/* at the top: the player's controls are at the bottom */
+.mwe-video__caption {
+    background: rgba(0, 0, 0, .6);
+    border-bottom-right-radius: var(--mwe-radius);
+    color: #ffffff;
+    font-size: .875em;
+    left: 0;
+    padding: .5em .75em;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+}
+
+/* ------------------------------------------------------------------------------------------------ Cards */
+.mwe-cards,
+.mwe-products {
+    --mwe-columns: 3;
+    margin: 0 0 calc(var(--mwe-space) * 2);
+}
+
+.mwe-cards__grid,
+.mwe-products__grid {
+    display: grid;
+    gap: calc(var(--mwe-space) * 1.5);
+    grid-template-columns: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+@media (min-width: 640px) {
+    .mwe-cards__grid,
+    .mwe-products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+    .mwe-cards__grid,
+    .mwe-products__grid { grid-template-columns: repeat(var(--mwe-columns), minmax(0, 1fr)); }
+}
+
+.mwe-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+}
+
+.mwe-cards--boxed .mwe-card {
+    background: #ffffff;
+    border: 1px solid var(--mwe-border);
+    border-radius: var(--mwe-radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+}
+
+.mwe-card__media {
+    aspect-ratio: 4 / 3;
+    display: block;
+    overflow: hidden;
+}
+
+.mwe-card__image {
+    display: block;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform .3s ease;
+    width: 100%;
+}
+
+a.mwe-card__media:hover .mwe-card__image { transform: scale(1.04); }
+
+.mwe-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .5em;
+    padding: var(--mwe-space) 0 0;
+}
+
+.mwe-cards--boxed .mwe-card__body { padding: var(--mwe-space) calc(var(--mwe-space) * 1.25) calc(var(--mwe-space) * 1.25); }
+
+.mwe-card__title {
+    font-size: 1.125em;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.mwe-card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.mwe-card__title a:hover { text-decoration: underline; }
+
+.mwe-card__text {
+    color: var(--mwe-muted);
+    line-height: 1.55;
+}
+
+.mwe-card__text > :first-child { margin-top: 0; }
+.mwe-card__text > :last-child { margin-bottom: 0; }
+
+.mwe-card__more {
+    color: var(--mwe-accent);
+    font-weight: 600;
+    margin-top: auto;
+    text-decoration: none;
+}
+
+.mwe-card__more::after { content: ' \2192'; }
+.mwe-card__more:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------------------------------------ FAQ */
+.mwe-faq {
+    margin: 0 0 calc(var(--mwe-space) * 2);
+    max-width: 820px;
+}
+
+.mwe-faq__intro {
+    color: var(--mwe-muted);
+    margin: 0 0 var(--mwe-space);
+}
+
+.mwe-faq__item { border-bottom: 1px solid var(--mwe-border); }
+.mwe-faq__item:first-of-type { border-top: 1px solid var(--mwe-border); }
+
+.mwe-faq__question {
+    cursor: pointer;
+    display: flex;
+    font-size: 1.05em;
+    font-weight: 600;
+    gap: 1em;
+    justify-content: space-between;
+    list-style: none;
+    padding: 1.1em 0;
+}
+
+.mwe-faq__question::-webkit-details-marker { display: none; }
+
+.mwe-faq__question::after {
+    content: '+';
+    flex: none;
+    font-size: 1.4em;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform .2s ease;
+}
+
+.mwe-faq__item[open] > .mwe-faq__question::after { transform: rotate(45deg); }
+
+.mwe-faq__question:focus-visible {
+    outline: 2px solid var(--mwe-accent);
+    outline-offset: 2px;
+}
+
+.mwe-faq__answer {
+    color: var(--mwe-muted);
+    line-height: 1.6;
+    padding: 0 0 1.1em;
+}
+
+.mwe-faq__answer > :first-child { margin-top: 0; }
+.mwe-faq__answer > :last-child { margin-bottom: 0; }
+
+/* ------------------------------------------------------------------------------------------------ Products */
+.mwe-product { margin: 0; }
+
+.mwe-product__link {
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: .4em;
+    text-decoration: none;
+}
+
+.mwe-product__link:hover .mwe-product__name { text-decoration: underline; }
+
+/* 7:5, the shape of the images of MageOS\AdvancedWidget\ViewModel\ProductData (350 × 250, white frame) */
+.mwe-product__media {
+    aspect-ratio: 7 / 5;
+    background: #ffffff;
+    border: 1px solid var(--mwe-border);
+    border-radius: var(--mwe-radius);
+    display: block;
+    overflow: hidden;
+    position: relative;
+}
+
+.mwe-product__image {
+    display: block;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    width: 100%;
+}
+
+.mwe-product__badge {
+    background: #d81b60;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: .75em;
+    font-weight: 700;
+    left: .6em;
+    letter-spacing: .02em;
+    padding: .25em .6em;
+    position: absolute;
+    top: .6em;
+}
+
+.mwe-product__name {
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.mwe-product__price { color: var(--mwe-muted); }
+
+/* ------------------------------------------------------------------------------------------------ Countdown */
+.mwe-countdown {
+    background: #111827;
+    border-radius: var(--mwe-radius);
+    color: #ffffff;
+    margin: 0 0 calc(var(--mwe-space) * 2);
+    padding: calc(var(--mwe-space) * 2) calc(var(--mwe-space) * 1.5);
+    text-align: center;
+}
+
+.mwe-countdown__heading {
+    color: inherit;
+    font-size: 1.5em;
+    font-weight: 700;
+    margin: 0 0 var(--mwe-space);
+}
+
+.mwe-countdown__clock {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75em;
+    justify-content: center;
+}
+
+.mwe-countdown__clock[hidden] { display: none; }
+
+.mwe-countdown__unit {
+    background: rgba(255, 255, 255, .08);
+    border-radius: var(--mwe-radius);
+    display: flex;
+    flex-direction: column;
+    min-width: 76px;
+    padding: .75em .5em;
+}
+
+.mwe-countdown__value {
+    font-size: 2.25em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.mwe-countdown__label {
+    font-size: .75em;
+    letter-spacing: .08em;
+    opacity: .75;
+    text-transform: uppercase;
+}
+
+.mwe-countdown__ended,
+.mwe-countdown__end {
+    margin: var(--mwe-space) 0 0;
+}
+
+.mwe-countdown__end {
+    font-size: .875em;
+    opacity: .7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mwe-slider__track { scroll-behavior: auto; }
+
+    .mwe-slider *,
+    .mwe-video *,
+    .mwe-card *,
+    .mwe-faq * { transition: none !important; }
+}

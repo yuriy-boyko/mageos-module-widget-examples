@@ -1,0 +1,32 @@
+{
+    "name": "mage-os/module-widget-examples",
+    "description": "Example CMS widgets (banner, sliders, video, cards, FAQ, products, countdown) for mage-os/module-advanced-widget and mage-os/module-page-builder-widget, for Hyvä and Luma",
+    "type": "magento2-module",
+    "license": [
+        "MIT"
+    ],
+    "require": {
+        "php": "^8.1",
+        "magento/framework": "*",
+        "magento/module-catalog": "*",
+        "magento/module-cms": "*",
+        "magento/module-store": "*",
+        "magento/module-widget": "*",
+        "mage-os/module-advanced-widget": "*",
+        "mage-os/module-page-builder-widget": "*"
+    },
+    "authors": [
+        {
+            "name": "Yuriy Boyko",
+            "email": "info@yuriy-boyko.com"
+        }
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageOS\\WidgetExamples\\": ""
+        }
+    }
+}

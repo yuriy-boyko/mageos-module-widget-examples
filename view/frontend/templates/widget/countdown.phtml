@@ -1,0 +1,48 @@
+<?php
+/**
+ * Example: Countdown. The time left is rendered on the server; js/countdown.js keeps it running. The same script is
+ * declared as previewJs in etc/widget.xml, so the countdown also runs in the stage of Page Builder.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Countdown $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$end = $block->getEndTimestamp();
+if ($end === null) {
+    return;
+}
+$left = $block->getTimeLeft();
+$endedText = $block->getText('ended_text');
+if ($left === null && $endedText === '') {
+    return;
+}
+$heading = $block->getText('heading');
+$units = [
+    'days' => __('Days'),
+    'hours' => __('Hours'),
+    'minutes' => __('Minutes'),
+];
+if ($block->getFlag('show_seconds', true)) {
+    $units['seconds'] = __('Seconds');
+}
+?>
+<section class="mwe-countdown" data-mwe-countdown data-end="<?= (int)$end ?>">
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-countdown__heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <div class="mwe-countdown__clock" role="timer" <?= $left === null ? 'hidden' : '' ?>>
+        <?php foreach ($units as $unit => $label): ?>
+            <span class="mwe-countdown__unit">
+                <span class="mwe-countdown__value" data-mwe-unit="<?= $escaper->escapeHtmlAttr($unit) ?>"><?= $left === null ? '0' : sprintf($unit === 'days' ? '%d' : '%02d', $left[$unit]) ?></span>
+                <span class="mwe-countdown__label"><?= $escaper->escapeHtml($label) ?></span>
+            </span>
+        <?php endforeach; ?>
+    </div>
+    <?php if ($endedText !== ''): ?>
+        <p class="mwe-countdown__ended" data-mwe-ended <?= $left === null ? '' : 'hidden' ?>><?= $escaper->escapeHtml($endedText) ?></p>
+    <?php endif; ?>
+    <?php if ($left !== null): ?>
+        <p class="mwe-countdown__end">
+            <?= $escaper->escapeHtml(__('Ends %1', $block->getFormattedEnd())) ?>
+        </p>
+    <?php endif; ?>
+</section>

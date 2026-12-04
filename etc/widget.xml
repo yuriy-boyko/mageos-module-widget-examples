@@ -1,0 +1,616 @@
+<?xml version="1.0"?>
+<!--
+  Example widgets. The schema of mage-os/module-page-builder-widget allows the preview options
+  (previewTemplates, previewJs, ...) used by the video and countdown widgets.
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:MageOS_PageBuilderWidget:etc/widget.xsd">
+    <widget id="mageos_example_banner" class="MageOS\WidgetExamples\Block\Widget\Banner"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Hero Banner</label>
+        <description translate="true">A large image with a heading, text and a button over it.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/banner.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="section_content" xsi:type="block" required="false" visible="true" sort_order="10">
+                <label translate="true"> </label>
+                <description translate="true"><![CDATA[<h2>Content</h2><hr/>]]></description>
+                <block class="MageOS\AdvancedWidget\Block\Adminhtml\Renderer\Title"/>
+            </parameter>
+            <parameter name="image" xsi:type="block" required="true" visible="true" sort_order="20">
+                <label translate="true">Image</label>
+                <description translate="true">Wide image, e.g. 1920 × 800 px.</description>
+                <block class="MageOS\AdvancedWidget\Block\WidgetField\Image">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string">Choose Image...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+            <parameter name="image_mobile" xsi:type="block" required="false" visible="true" sort_order="30">
+                <label translate="true">Image for Phones</label>
+                <description translate="true">Optional. Shown on screens up to 767 px wide.</description>
+                <block class="MageOS\AdvancedWidget\Block\WidgetField\Image">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string">Choose Image...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+            <parameter name="alt" xsi:type="text" required="false" visible="true" sort_order="40">
+                <label translate="true">Alternative Text</label>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="50">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="text" xsi:type="block" required="false" visible="true" sort_order="60">
+                <label translate="true">Text</label>
+                <block class="MageOS\AdvancedWidget\Block\WidgetField\TextArea"/>
+            </parameter>
+            <parameter name="button_label" xsi:type="text" required="false" visible="true" sort_order="70">
+                <label translate="true">Button Label</label>
+            </parameter>
+            <parameter name="link" xsi:type="text" required="false" visible="true" sort_order="80">
+                <label translate="true">Link</label>
+                <description translate="true">A full URL or a path of the store, e.g. sale.html</description>
+            </parameter>
+            <parameter name="section_layout" xsi:type="block" required="false" visible="true" sort_order="90">
+                <label translate="true"> </label>
+                <description translate="true"><![CDATA[<h2>Layout</h2><hr/>]]></description>
+                <block class="MageOS\AdvancedWidget\Block\Adminhtml\Renderer\Title"/>
+            </parameter>
+            <parameter name="position" xsi:type="select" required="true" visible="true" sort_order="100">
+                <label translate="true">Content Position</label>
+                <options>
+                    <option name="left" value="left" selected="true">
+                        <label translate="true">Left</label>
+                    </option>
+                    <option name="center" value="center">
+                        <label translate="true">Center</label>
+                    </option>
+                    <option name="right" value="right">
+                        <label translate="true">Right</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="theme" xsi:type="select" required="true" visible="true" sort_order="110">
+                <label translate="true">Text Colour</label>
+                <options>
+                    <option name="light" value="light" selected="true">
+                        <label translate="true">Light text (dark image)</label>
+                    </option>
+                    <option name="dark" value="dark">
+                        <label translate="true">Dark text (light image)</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="overlay" xsi:type="select" required="true" visible="true" sort_order="120">
+                <label translate="true">Overlay</label>
+                <description translate="true">Darkens (or lightens) the image so the text stays readable.</description>
+                <options>
+                    <option name="none" value="none">
+                        <label translate="true">None</label>
+                    </option>
+                    <option name="light" value="light">
+                        <label translate="true">Light</label>
+                    </option>
+                    <option name="medium" value="medium" selected="true">
+                        <label translate="true">Medium</label>
+                    </option>
+                    <option name="strong" value="strong">
+                        <label translate="true">Strong</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="height" xsi:type="select" required="true" visible="true" sort_order="130">
+                <label translate="true">Height</label>
+                <options>
+                    <option name="small" value="small">
+                        <label translate="true">Small</label>
+                    </option>
+                    <option name="medium" value="medium" selected="true">
+                        <label translate="true">Medium</label>
+                    </option>
+                    <option name="large" value="large">
+                        <label translate="true">Large</label>
+                    </option>
+                    <option name="screen" value="screen">
+                        <label translate="true">Full screen</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_slider_basic" class="MageOS\WidgetExamples\Block\Widget\BasicSlider"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Basic Slider</label>
+        <description translate="true">Images one at a time, with arrows and dots.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/slider-basic.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="repeatable_slides" xsi:type="block" required="false" visible="true" sort_order="10">
+                <label translate="true">Slides</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\BasicSlide"/>
+            </parameter>
+            <parameter name="aspect_ratio" xsi:type="select" required="true" visible="true" sort_order="20">
+                <label translate="true">Image Shape</label>
+                <description translate="true">Images are cropped to this shape.</description>
+                <options>
+                    <option name="16:9" value="16:9" selected="true">
+                        <label translate="true">Wide (16:9)</label>
+                    </option>
+                    <option name="21:9" value="21:9">
+                        <label translate="true">Very wide (21:9)</label>
+                    </option>
+                    <option name="3:1" value="3:1">
+                        <label translate="true">Banner (3:1)</label>
+                    </option>
+                    <option name="4:3" value="4:3">
+                        <label translate="true">Classic (4:3)</label>
+                    </option>
+                    <option name="1:1" value="1:1">
+                        <label translate="true">Square (1:1)</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="show_arrows" xsi:type="select" required="true" visible="true" sort_order="30">
+                <label translate="true">Show Arrows</label>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="show_dots" xsi:type="select" required="true" visible="true" sort_order="40">
+                <label translate="true">Show Dots</label>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_slider_advanced" class="MageOS\WidgetExamples\Block\Widget\AdvancedSlider"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Advanced Slider</label>
+        <description translate="true">Slides with a caption and a button, several per view, autoplay and loop.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/slider-advanced.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="section_slides" xsi:type="block" required="false" visible="true" sort_order="10">
+                <label translate="true"> </label>
+                <description translate="true"><![CDATA[<h2>Slides</h2><hr/>]]></description>
+                <block class="MageOS\AdvancedWidget\Block\Adminhtml\Renderer\Title"/>
+            </parameter>
+            <parameter name="repeatable_slides" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Slides</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\AdvancedSlide"/>
+            </parameter>
+            <parameter name="section_layout" xsi:type="block" required="false" visible="true" sort_order="30">
+                <label translate="true"> </label>
+                <description translate="true"><![CDATA[<h2>Layout</h2><hr/>]]></description>
+                <block class="MageOS\AdvancedWidget\Block\Adminhtml\Renderer\Title"/>
+            </parameter>
+            <parameter name="per_view" xsi:type="select" required="true" visible="true" sort_order="40">
+                <label translate="true">Slides per View (desktop)</label>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">1</label>
+                    </option>
+                    <option name="2" value="2">
+                        <label translate="true">2</label>
+                    </option>
+                    <option name="3" value="3">
+                        <label translate="true">3</label>
+                    </option>
+                    <option name="4" value="4">
+                        <label translate="true">4</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="per_view_mobile" xsi:type="select" required="true" visible="true" sort_order="50">
+                <label translate="true">Slides per View (phones)</label>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">1</label>
+                    </option>
+                    <option name="2" value="2">
+                        <label translate="true">2</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="gap" xsi:type="select" required="true" visible="true" sort_order="60">
+                <label translate="true">Space between Slides</label>
+                <options>
+                    <option name="0" value="0" selected="true">
+                        <label translate="true">None</label>
+                    </option>
+                    <option name="8" value="8">
+                        <label translate="true">Small</label>
+                    </option>
+                    <option name="16" value="16">
+                        <label translate="true">Medium</label>
+                    </option>
+                    <option name="24" value="24">
+                        <label translate="true">Large</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="aspect_ratio" xsi:type="select" required="true" visible="true" sort_order="70">
+                <label translate="true">Slide Shape</label>
+                <options>
+                    <option name="16:9" value="16:9" selected="true">
+                        <label translate="true">Wide (16:9)</label>
+                    </option>
+                    <option name="21:9" value="21:9">
+                        <label translate="true">Very wide (21:9)</label>
+                    </option>
+                    <option name="3:1" value="3:1">
+                        <label translate="true">Banner (3:1)</label>
+                    </option>
+                    <option name="4:3" value="4:3">
+                        <label translate="true">Classic (4:3)</label>
+                    </option>
+                    <option name="1:1" value="1:1">
+                        <label translate="true">Square (1:1)</label>
+                    </option>
+                    <option name="3:4" value="3:4">
+                        <label translate="true">Portrait (3:4)</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="section_behaviour" xsi:type="block" required="false" visible="true" sort_order="80">
+                <label translate="true"> </label>
+                <description translate="true"><![CDATA[<h2>Behaviour</h2><hr/>]]></description>
+                <block class="MageOS\AdvancedWidget\Block\Adminhtml\Renderer\Title"/>
+            </parameter>
+            <parameter name="autoplay" xsi:type="select" required="true" visible="true" sort_order="90">
+                <label translate="true">Autoplay</label>
+                <description translate="true">Moves on by itself; pauses while the mouse or the keyboard focus is on the slider. Off for visitors who prefer reduced motion.</description>
+                <options>
+                    <option name="1" value="1">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0" selected="true">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="interval" xsi:type="select" required="true" visible="true" sort_order="100">
+                <label translate="true">Autoplay Interval</label>
+                <options>
+                    <option name="3" value="3">
+                        <label translate="true">3 seconds</label>
+                    </option>
+                    <option name="5" value="5" selected="true">
+                        <label translate="true">5 seconds</label>
+                    </option>
+                    <option name="8" value="8">
+                        <label translate="true">8 seconds</label>
+                    </option>
+                    <option name="12" value="12">
+                        <label translate="true">12 seconds</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="loop" xsi:type="select" required="true" visible="true" sort_order="110">
+                <label translate="true">Loop</label>
+                <description translate="true">After the last slide, start again with the first one.</description>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="show_arrows" xsi:type="select" required="true" visible="true" sort_order="120">
+                <label translate="true">Show Arrows</label>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="show_dots" xsi:type="select" required="true" visible="true" sort_order="130">
+                <label translate="true">Show Dots</label>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_video" class="MageOS\WidgetExamples\Block\Widget\Video"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Video</label>
+        <description translate="true">YouTube, Vimeo or a video file. YouTube and Vimeo load only when the visitor presses play.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/video.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="video_url" xsi:type="text" required="true" visible="true" sort_order="10">
+                <label translate="true">Video URL</label>
+                <description translate="true">A YouTube or Vimeo link (https://www.youtube.com/watch?v=..., https://youtu.be/..., https://vimeo.com/...) or the URL of a video file (.mp4, .webm), e.g. /media/video/intro.mp4</description>
+            </parameter>
+            <parameter name="title" xsi:type="text" required="false" visible="true" sort_order="20">
+                <label translate="true">Title</label>
+                <description translate="true">Shown on the poster and read by screen readers.</description>
+            </parameter>
+            <parameter name="poster" xsi:type="block" required="false" visible="true" sort_order="30">
+                <label translate="true">Poster Image</label>
+                <description translate="true">Shown until the video plays. Without it, YouTube videos show their own still image.</description>
+                <block class="MageOS\AdvancedWidget\Block\WidgetField\Image">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string">Choose Image...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+            <parameter name="aspect_ratio" xsi:type="select" required="true" visible="true" sort_order="40">
+                <label translate="true">Shape</label>
+                <options>
+                    <option name="16:9" value="16:9" selected="true">
+                        <label translate="true">Wide (16:9)</label>
+                    </option>
+                    <option name="21:9" value="21:9">
+                        <label translate="true">Very wide (21:9)</label>
+                    </option>
+                    <option name="4:3" value="4:3">
+                        <label translate="true">Classic (4:3)</label>
+                    </option>
+                    <option name="1:1" value="1:1">
+                        <label translate="true">Square (1:1)</label>
+                    </option>
+                    <option name="9:16" value="9:16">
+                        <label translate="true">Vertical (9:16)</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="privacy_mode" xsi:type="select" required="true" visible="true" sort_order="50">
+                <label translate="true">Privacy-Enhanced Mode</label>
+                <description translate="true">YouTube: youtube-nocookie.com. Vimeo: do not track.</description>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="background" xsi:type="select" required="true" visible="true" sort_order="60">
+                <label translate="true">Background Video (video files)</label>
+                <description translate="true">Plays muted in a loop without controls, like an animated image. Only for video files.</description>
+                <options>
+                    <option name="1" value="1">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0" selected="true">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+        <!-- The stage of Page Builder shows a poster instead of a player: no requests to YouTube or Vimeo while editing -->
+        <previewTemplates>
+            <previewTemplate name="MageOS_WidgetExamples::widget/video.phtml" xsi:type="string">MageOS_WidgetExamples::widget/video-preview.phtml</previewTemplate>
+        </previewTemplates>
+    </widget>
+    <widget id="mageos_example_cards" class="MageOS\WidgetExamples\Block\Widget\Cards"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Cards</label>
+        <description translate="true">A grid of cards with an image, a title, text and a link.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/cards.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="repeatable_cards" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Cards</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\Card"/>
+            </parameter>
+            <parameter name="columns" xsi:type="select" required="true" visible="true" sort_order="30">
+                <label translate="true">Columns (desktop)</label>
+                <description translate="true">Phones show one card per row, tablets two.</description>
+                <options>
+                    <option name="2" value="2">
+                        <label translate="true">2</label>
+                    </option>
+                    <option name="3" value="3" selected="true">
+                        <label translate="true">3</label>
+                    </option>
+                    <option name="4" value="4">
+                        <label translate="true">4</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="style" xsi:type="select" required="true" visible="true" sort_order="40">
+                <label translate="true">Card Style</label>
+                <options>
+                    <option name="plain" value="plain">
+                        <label translate="true">Plain</label>
+                    </option>
+                    <option name="boxed" value="boxed" selected="true">
+                        <label translate="true">Boxed (border and shadow)</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_faq" class="MageOS\WidgetExamples\Block\Widget\Faq"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: FAQ</label>
+        <description translate="true">Questions and answers that open and close, without JavaScript.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/faq.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="intro" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Introduction</label>
+                <block class="MageOS\AdvancedWidget\Block\WidgetField\Wysiwyg"/>
+            </parameter>
+            <parameter name="repeatable_questions" xsi:type="block" required="false" visible="true" sort_order="30">
+                <label translate="true">Questions</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\FaqItem"/>
+            </parameter>
+            <parameter name="first_open" xsi:type="select" required="true" visible="true" sort_order="40">
+                <label translate="true">Open the First Answer</label>
+                <options>
+                    <option name="1" value="1">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0" selected="true">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="single_open" xsi:type="select" required="true" visible="true" sort_order="50">
+                <label translate="true">One Answer at a Time</label>
+                <description translate="true">Opening an answer closes the others (in current browsers).</description>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_products" class="MageOS\WidgetExamples\Block\Widget\Products"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Products</label>
+        <description translate="true">Products picked one by one, with an optional badge.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/products.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="repeatable_products" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Products</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\ProductItem"/>
+            </parameter>
+            <parameter name="columns" xsi:type="select" required="true" visible="true" sort_order="30">
+                <label translate="true">Columns (desktop)</label>
+                <options>
+                    <option name="2" value="2">
+                        <label translate="true">2</label>
+                    </option>
+                    <option name="3" value="3">
+                        <label translate="true">3</label>
+                    </option>
+                    <option name="4" value="4" selected="true">
+                        <label translate="true">4</label>
+                    </option>
+                    <option name="5" value="5">
+                        <label translate="true">5</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_countdown" class="MageOS\WidgetExamples\Block\Widget\Countdown"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Countdown</label>
+        <description translate="true">Counts down to a date, e.g. the end of a sale.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/countdown.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="end_date" xsi:type="text" required="true" visible="true" sort_order="20">
+                <label translate="true">Ends At</label>
+                <description translate="true">Date and time in the time zone of the store view: YYYY-MM-DD HH:MM, e.g. 2027-01-31 23:59</description>
+            </parameter>
+            <parameter name="ended_text" xsi:type="text" required="false" visible="true" sort_order="30">
+                <label translate="true">Text When Over</label>
+                <description translate="true">Shown after the end. Empty: the widget is hidden after the end.</description>
+            </parameter>
+            <parameter name="show_seconds" xsi:type="select" required="true" visible="true" sort_order="40">
+                <label translate="true">Show Seconds</label>
+                <options>
+                    <option name="1" value="1" selected="true">
+                        <label translate="true">Yes</label>
+                    </option>
+                    <option name="0" value="0">
+                        <label translate="true">No</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+        <!-- countdown.js runs in the stage preview too, so the countdown ticks while editing -->
+        <previewJs>MageOS_WidgetExamples::js/countdown.js</previewJs>
+    </widget>
+</widgets>

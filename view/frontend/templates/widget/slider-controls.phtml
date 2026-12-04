@@ -1,0 +1,37 @@
+<?php
+/**
+ * Arrows and dots of the sliders. Rendered on the server (so the stage preview shows them), made to work by
+ * js/slider.js.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$trackId = (string)$block->getData('track_id');
+$count = (int)$block->getData('count');
+?>
+<?php if ($block->getData('show_arrows')): ?>
+    <button type="button" class="mwe-slider__arrow mwe-slider__arrow--prev" data-mwe-prev
+            aria-controls="<?= $escaper->escapeHtmlAttr($trackId) ?>"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Previous slide')) ?>">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+    <button type="button" class="mwe-slider__arrow mwe-slider__arrow--next" data-mwe-next
+            aria-controls="<?= $escaper->escapeHtmlAttr($trackId) ?>"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Next slide')) ?>">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+<?php endif; ?>
+<?php if ($block->getData('show_dots')): ?>
+    <div class="mwe-slider__dots">
+        <?php for ($i = 0; $i < $count; $i++): ?>
+            <button type="button" class="mwe-slider__dot<?= $i === 0 ? ' is-active' : '' ?>" data-mwe-dot="<?= $i ?>"
+                    aria-controls="<?= $escaper->escapeHtmlAttr($trackId) ?>"
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Go to slide %1', $i + 1)) ?>"
+                    <?= $i === 0 ? 'aria-current="true"' : '' ?>></button>
+        <?php endfor; ?>
+    </div>
+<?php endif; ?>

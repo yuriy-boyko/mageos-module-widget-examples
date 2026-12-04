@@ -1,0 +1,34 @@
+<?php
+/**
+ * Stage preview of the video widget (declared in etc/widget.xml as previewTemplates): the poster and what will play,
+ * without a player, so editing a page makes no requests to YouTube or Vimeo and never plays a video.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Video $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$video = $block->getVideo();
+$title = $block->getText('title');
+$poster = $video ? $block->getPosterUrl() : '';
+?>
+<figure class="mwe-video" style="--mwe-ratio: <?= $escaper->escapeHtmlAttr($block->getAspectRatio()) ?>">
+    <span class="mwe-video__poster">
+        <?php if ($poster !== ''): ?>
+            <img class="mwe-video__image" src="<?= $escaper->escapeUrl($poster) ?>" alt="">
+        <?php endif; ?>
+        <span class="mwe-video__title">
+            <?php if ($video === null): ?>
+                <?= $escaper->escapeHtml(__('Enter a YouTube or Vimeo link or the URL of a video file.')) ?>
+            <?php else: ?>
+                <?= $escaper->escapeHtml($block->getProviderLabel() . ($title !== '' ? ' · ' . $title : '')) ?>
+                <?php if ($block->getFlag('background') && $block->getProvider() === \MageOS\WidgetExamples\Model\VideoSource::FILE): ?>
+                    · <?= $escaper->escapeHtml(__('background video')) ?>
+                <?php endif; ?>
+            <?php endif; ?>
+        </span>
+        <?php if ($video !== null): ?>
+            <span class="mwe-video__play">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </span>
+        <?php endif; ?>
+    </span>
+</figure>

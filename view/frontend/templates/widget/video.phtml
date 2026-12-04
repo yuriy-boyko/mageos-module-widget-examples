@@ -1,0 +1,50 @@
+<?php
+/**
+ * Example: Video. YouTube and Vimeo show a poster that links to the video; js/video.js replaces it with the player
+ * when the visitor presses play, so the page makes no request to the provider before that. Video files use <video>.
+ * In the stage of Page Builder, video-preview.phtml is used instead (see etc/widget.xml, previewTemplates).
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Video $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$video = $block->getVideo();
+if ($video === null) {
+    return;
+}
+$title = $block->getText('title');
+$poster = $block->getPosterUrl();
+$ratio = $block->getAspectRatio();
+?>
+<?php if ($block->getProvider() === \MageOS\WidgetExamples\Model\VideoSource::FILE): ?>
+    <?php $background = $block->getFlag('background'); ?>
+    <figure class="mwe-video<?= $background ? ' mwe-video--background' : '' ?>"
+            style="--mwe-ratio: <?= $escaper->escapeHtmlAttr($ratio) ?>">
+        <video class="mwe-video__media" src="<?= $escaper->escapeUrl($video['url']) ?>"
+               <?php if ($poster !== ''): ?>poster="<?= $escaper->escapeUrl($poster) ?>"<?php endif; ?>
+               <?php if ($title !== ''): ?>aria-label="<?= $escaper->escapeHtmlAttr($title) ?>"<?php endif; ?>
+               <?= $background ? 'autoplay muted loop playsinline' : 'controls preload="metadata"' ?>></video>
+        <?php if ($title !== '' && !$background): ?>
+            <figcaption class="mwe-video__caption"><?= $escaper->escapeHtml($title) ?></figcaption>
+        <?php endif; ?>
+    </figure>
+<?php else: ?>
+    <figure class="mwe-video" data-mwe-video data-embed-url="<?= $escaper->escapeUrl($block->getEmbedUrl()) ?>"
+            data-title="<?= $escaper->escapeHtmlAttr($title !== '' ? $title : $block->getProviderLabel()) ?>"
+            style="--mwe-ratio: <?= $escaper->escapeHtmlAttr($ratio) ?>">
+        <a class="mwe-video__poster" href="<?= $escaper->escapeUrl($video['url']) ?>" target="_blank" rel="noopener"
+           data-mwe-video-play>
+            <?php if ($poster !== ''): ?>
+                <img class="mwe-video__image" src="<?= $escaper->escapeUrl($poster) ?>" alt="" loading="lazy">
+            <?php endif; ?>
+            <?php if ($title !== ''): ?>
+                <span class="mwe-video__title"><?= $escaper->escapeHtml($title) ?></span>
+            <?php endif; ?>
+            <span class="mwe-video__play">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                <span class="mwe-visually-hidden">
+                    <?= $escaper->escapeHtml(__('Play video: %1 (%2)', $title !== '' ? $title : __('video'), $block->getProviderLabel())) ?>
+                </span>
+            </span>
+        </a>
+    </figure>
+<?php endif; ?>

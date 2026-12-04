@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+  The widgets' styles and scripts, on every page: a widget can be placed in any CMS content (pages, blocks, product
+  and category descriptions). Small plain CSS and JavaScript files, the same for Hyvä and Luma.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="MageOS_WidgetExamples::css/widgets.css"/>
+        <script src="MageOS_WidgetExamples::js/slider.js" defer="defer"/>
+        <script src="MageOS_WidgetExamples::js/video.js" defer="defer"/>
+        <script src="MageOS_WidgetExamples::js/countdown.js" defer="defer"/>
+    </head>
+</page>

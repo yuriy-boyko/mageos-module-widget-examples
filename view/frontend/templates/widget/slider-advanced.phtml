@@ -1,0 +1,95 @@
+<?php
+/**
+ * Example: Advanced Slider. Repeatable rows with image, select and colorpicker fields; slides per view, gap, autoplay
+ * and loop. Same scroll-snap track as the basic slider: the stage preview (no scripts) shows the first slides.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\AdvancedSlider $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$slides = array_values(array_filter(
+    $block->getRepeatableField('repeatable_slides'),
+    static fn (array $slide): bool => trim((string)($slide['image'] ?? '')) !== ''
+));
+if (!$slides) {
+    return;
+}
+$count = count($slides);
+$trackId = $block->getElementId('track');
+$perView = (int)$block->getOption('per_view', ['1', '2', '3', '4'], '1');
+$perViewMobile = (int)$block->getOption('per_view_mobile', ['1', '2'], '1');
+$gap = (int)$block->getOption('gap', ['0', '8', '16', '24'], '0');
+$ratio = str_replace(':', ' / ', $block->getOption('aspect_ratio', ['16:9', '21:9', '3:1', '4:3', '1:1', '3:4'], '16:9'));
+$autoplay = $block->getFlag('autoplay') ? 1000 * (int)$block->getOption('interval', ['3', '5', '8', '12'], '5') : 0;
+$style = sprintf(
+    '--mwe-ratio: %s; --mwe-per-view: %d; --mwe-per-view-mobile: %d; --mwe-gap: %dpx',
+    $ratio,
+    min($perView, $count),
+    min($perViewMobile, $count),
+    $gap
+);
+?>
+<div class="mwe-slider mwe-slider--advanced" data-mwe-slider
+     data-loop="<?= $block->getFlag('loop', true) ? '1' : '0' ?>" data-autoplay="<?= (int)$autoplay ?>"
+     style="<?= $escaper->escapeHtmlAttr($style) ?>"
+     role="region" aria-roledescription="<?= $escaper->escapeHtmlAttr(__('carousel')) ?>"
+     aria-label="<?= $escaper->escapeHtmlAttr(__('Slider')) ?>">
+    <ul class="mwe-slider__track" id="<?= $escaper->escapeHtmlAttr($trackId) ?>" data-mwe-track tabindex="0">
+        <?php foreach ($slides as $index => $slide): ?>
+            <?php
+            $image = $block->getImageUrlByPath((string)$slide['image']);
+            $imageMobile = $block->getImageUrlByPath((string)($slide['image_mobile'] ?? ''));
+            $heading = trim((string)($slide['heading'] ?? ''));
+            $text = $block->getRowText($slide, 'text');
+            $buttonLabel = trim((string)($slide['button_label'] ?? ''));
+            $link = $block->getPreparedUrl($slide['link'] ?? '');
+            $position = in_array($slide['position'] ?? '', ['left', 'center', 'right'], true) ? $slide['position'] : 'left';
+            $textColor = $block->getSafeColor((string)($slide['text_color'] ?? ''));
+            $overlayColor = $block->getSafeColor((string)($slide['overlay_color'] ?? ''));
+            $hasCaption = $heading !== '' || $text !== '' || ($buttonLabel !== '' && $link !== '');
+            $slideLink = $link !== '' && $buttonLabel === '' ? $link : '';
+            ?>
+            <li class="mwe-slider__slide mwe-slide mwe-slide--<?= $escaper->escapeHtmlAttr($position) ?>"
+                aria-roledescription="<?= $escaper->escapeHtmlAttr(__('slide')) ?>"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('%1 of %2', $index + 1, $count)) ?>"
+                <?php if ($textColor !== ''): ?>style="--mwe-slide-color: <?= $escaper->escapeHtmlAttr($textColor) ?>"<?php endif; ?>>
+                <?php if ($slideLink !== ''): ?><a class="mwe-slide__link" href="<?= $escaper->escapeUrl($slideLink) ?>"><?php endif; ?>
+                <picture class="mwe-slide__media">
+                    <?php if ($imageMobile !== ''): ?>
+                        <source media="(max-width: 767px)" srcset="<?= $escaper->escapeUrl($imageMobile) ?>">
+                    <?php endif; ?>
+                    <img class="mwe-slider__image" src="<?= $escaper->escapeUrl($image) ?>"
+                         alt="<?= $escaper->escapeHtmlAttr((string)($slide['alt'] ?? '')) ?>"
+                         <?= $index < $perView ? '' : 'loading="lazy"' ?>>
+                </picture>
+                <?php if ($hasCaption): ?>
+                    <?php if ($overlayColor !== ''): ?>
+                        <span class="mwe-slide__overlay" style="background: <?= $escaper->escapeHtmlAttr($overlayColor) ?>"></span>
+                    <?php endif; ?>
+                    <div class="mwe-slide__caption">
+                        <?php if ($heading !== ''): ?>
+                            <h3 class="mwe-slide__heading"><?= $escaper->escapeHtml($heading) ?></h3>
+                        <?php endif; ?>
+                        <?php if ($text !== ''): ?>
+                            <p class="mwe-slide__text"><?= /* @noEscape */ $text ?></p>
+                        <?php endif; ?>
+                        <?php if ($buttonLabel !== '' && $link !== ''): ?>
+                            <a class="mwe-button" href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($buttonLabel) ?></a>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+                <?php if ($slideLink !== ''): ?></a><?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <?php if ($count > 1): ?>
+        <?= $block->getLayout()->createBlock(\Magento\Framework\View\Element\Template::class)
+            ->setTemplate('MageOS_WidgetExamples::widget/slider-controls.phtml')
+            ->setData([
+                'track_id' => $trackId,
+                'count' => $count,
+                'show_arrows' => $block->getFlag('show_arrows', true),
+                'show_dots' => $block->getFlag('show_dots', true),
+            ])
+            ->toHtml() ?>
+    <?php endif; ?>
+</div>

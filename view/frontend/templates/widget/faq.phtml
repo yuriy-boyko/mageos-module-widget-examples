@@ -1,0 +1,37 @@
+<?php
+/**
+ * Example: FAQ. A WYSIWYG parameter and repeatable rows with a WYSIWYG field. Native <details> elements open and
+ * close without JavaScript (also in the stage preview); with "One answer at a time", the shared name attribute makes
+ * them an exclusive accordion in current browsers.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Faq $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$questions = array_values(array_filter(
+    $block->getRepeatableField('repeatable_questions'),
+    static fn (array $row): bool => trim((string)($row['question'] ?? '')) !== ''
+));
+if (!$questions) {
+    return;
+}
+$heading = $block->getText('heading');
+$intro = $block->getHtml('intro');
+$name = $block->getFlag('single_open', true) ? $block->getElementId('faq') : '';
+$firstOpen = $block->getFlag('first_open');
+?>
+<section class="mwe-faq">
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <?php if (trim(strip_tags($intro)) !== ''): ?>
+        <div class="mwe-faq__intro"><?= /* @noEscape */ $intro ?></div>
+    <?php endif; ?>
+    <?php foreach ($questions as $index => $row): ?>
+        <details class="mwe-faq__item"
+            <?php if ($name !== ''): ?>name="<?= $escaper->escapeHtmlAttr($name) ?>"<?php endif; ?>
+            <?= $firstOpen && $index === 0 ? 'open' : '' ?>>
+            <summary class="mwe-faq__question"><?= $escaper->escapeHtml((string)$row['question']) ?></summary>
+            <div class="mwe-faq__answer"><?= /* @noEscape */ $block->getRowHtml($row, 'answer') ?></div>
+        </details>
+    <?php endforeach; ?>
+</section>

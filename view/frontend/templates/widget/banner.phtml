@@ -1,0 +1,46 @@
+<?php
+/**
+ * Example: Hero Banner. Image fields (desktop and phone), a TextArea, Title separators and select parameters.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Banner $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$image = $block->getImageUrl('image');
+if ($image === '') {
+    return;
+}
+$imageMobile = $block->getImageUrl('image_mobile');
+$heading = $block->getText('heading');
+$text = $block->getTextWithBreaks('text');
+$buttonLabel = $block->getText('button_label');
+$link = $block->getPreparedUrl($block->getData('link'));
+$classes = [
+    'mwe-banner',
+    'mwe-banner--' . $block->getOption('position', ['left', 'center', 'right'], 'left'),
+    'mwe-banner--' . $block->getOption('theme', ['light', 'dark'], 'light'),
+    'mwe-banner--overlay-' . $block->getOption('overlay', ['none', 'light', 'medium', 'strong'], 'medium'),
+    'mwe-banner--' . $block->getOption('height', ['small', 'medium', 'large', 'screen'], 'medium'),
+];
+?>
+<section class="<?= $escaper->escapeHtmlAttr(implode(' ', $classes)) ?>">
+    <picture class="mwe-banner__media">
+        <?php if ($imageMobile !== ''): ?>
+            <source media="(max-width: 767px)" srcset="<?= $escaper->escapeUrl($imageMobile) ?>">
+        <?php endif; ?>
+        <img class="mwe-banner__image" src="<?= $escaper->escapeUrl($image) ?>"
+             alt="<?= $escaper->escapeHtmlAttr($block->getText('alt')) ?>" fetchpriority="high">
+    </picture>
+    <?php if ($heading !== '' || $text !== '' || ($buttonLabel !== '' && $link !== '')): ?>
+        <div class="mwe-banner__content">
+            <?php if ($heading !== ''): ?>
+                <h2 class="mwe-banner__heading"><?= $escaper->escapeHtml($heading) ?></h2>
+            <?php endif; ?>
+            <?php if ($text !== ''): ?>
+                <p class="mwe-banner__text"><?= /* @noEscape */ $text ?></p>
+            <?php endif; ?>
+            <?php if ($buttonLabel !== '' && $link !== ''): ?>
+                <a class="mwe-button" href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($buttonLabel) ?></a>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+</section>

@@ -1,0 +1,57 @@
+<?php
+/**
+ * Example: Basic Slider. A repeatable field (image, text) and Yes/No parameters. The slides are a CSS scroll-snap
+ * track: without JavaScript the first slide shows and the track can be swiped; js/slider.js adds arrows and dots.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\BasicSlider $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$slides = array_values(array_filter(
+    $block->getRepeatableField('repeatable_slides'),
+    static fn (array $slide): bool => trim((string)($slide['image'] ?? '')) !== ''
+));
+if (!$slides) {
+    return;
+}
+$count = count($slides);
+$trackId = $block->getElementId('track');
+$ratio = str_replace(':', ' / ', $block->getOption('aspect_ratio', ['16:9', '21:9', '3:1', '4:3', '1:1'], '16:9'));
+?>
+<div class="mwe-slider mwe-slider--basic" data-mwe-slider
+     style="--mwe-ratio: <?= $escaper->escapeHtmlAttr($ratio) ?>"
+     role="region" aria-roledescription="<?= $escaper->escapeHtmlAttr(__('carousel')) ?>"
+     aria-label="<?= $escaper->escapeHtmlAttr(__('Slider')) ?>">
+    <ul class="mwe-slider__track" id="<?= $escaper->escapeHtmlAttr($trackId) ?>" data-mwe-track tabindex="0">
+        <?php foreach ($slides as $index => $slide): ?>
+            <?php
+            $image = $block->getImageUrlByPath((string)$slide['image']);
+            $link = $block->getPreparedUrl($slide['link'] ?? '');
+            $img = sprintf(
+                '<img class="mwe-slider__image" src="%s" alt="%s"%s>',
+                $escaper->escapeUrl($image),
+                $escaper->escapeHtmlAttr((string)($slide['alt'] ?? '')),
+                $index === 0 ? '' : ' loading="lazy"'
+            );
+            ?>
+            <li class="mwe-slider__slide" aria-roledescription="<?= $escaper->escapeHtmlAttr(__('slide')) ?>"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('%1 of %2', $index + 1, $count)) ?>">
+                <?php if ($link !== ''): ?>
+                    <a class="mwe-slider__link" href="<?= $escaper->escapeUrl($link) ?>"><?= /* @noEscape */ $img ?></a>
+                <?php else: ?>
+                    <?= /* @noEscape */ $img ?>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <?php if ($count > 1): ?>
+        <?= $block->getLayout()->createBlock(\Magento\Framework\View\Element\Template::class)
+            ->setTemplate('MageOS_WidgetExamples::widget/slider-controls.phtml')
+            ->setData([
+                'track_id' => $trackId,
+                'count' => $count,
+                'show_arrows' => $block->getFlag('show_arrows', true),
+                'show_dots' => $block->getFlag('show_dots', true),
+            ])
+            ->toHtml() ?>
+    <?php endif; ?>
+</div>
