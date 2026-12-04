@@ -6,6 +6,8 @@ All notable changes to this module are documented in this file. The format is ba
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
 ### Added
 - Example widgets for mage-os/module-advanced-widget and mage-os/module-page-builder-widget: Hero Banner, Basic
   Slider, Advanced Slider, Video, Cards, FAQ, Products and Countdown, for the Hyvä and Luma themes.
@@ -18,3 +20,6 @@ All notable changes to this module are documented in this file. The format is ba
   `--remove` deletes it). It uses illustrations drawn by the module (SVG) and five random products that the store
   can show, or the SKUs given with `--products`.
 - Unit tests for the video URL parsing, the parameter helpers, the demo page content and the demo images.
+
+[Unreleased]: https://github.com/yuriy-boyko/mageos-module-widget-examples/compare/0.1.0...HEAD
+[0.1.0]: https://github.com/yuriy-boyko/mageos-module-widget-examples/releases/tag/0.1.0
