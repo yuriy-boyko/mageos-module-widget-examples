@@ -6,6 +6,41 @@ All notable changes to this module are documented in this file. The format is ba
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-05
+
+### Added
+- Four widgets that each show one more stage preview option of page-builder-widget, with their use case:
+  **Tabs** (`css`: the stage shows every tab, as the preview can't be clicked), **Announcement Bar** (`arguments`:
+  a bar fixed at the bottom of the screen is shown in the content in the stage, where a fixed bar would have no
+  height), **Scheduled Banner** (`block`: a banner outside its dates renders nothing on the storefront; the stage
+  block always renders it, with a note on when it shows) and **Product Showcase** (`templates` + `objects`: the stage
+  also lists the products the storefront skips, with the reason from a view model). With the video (`templates`) and
+  countdown (`js`), every option has an example. The demo page has them in a "Stage preview options" section.
+- Translations: `i18n/en_US.csv` and `i18n/it_IT.csv` (Italian) for every phrase of the module (widget forms, row
+  fields, storefront texts and the stage notes), checked by the unit `I18nTest`.
+- `ViewModel\ProductAvailability`: why a product isn't shown in the store view (disabled, not visible in the catalog,
+  not in this website).
+
+### Changed
+- Requires `mage-os/module-advanced-widget` `^2.0` and `mage-os/module-page-builder-widget` `^2.0` (any version
+  before).
+- The stage preview options (video preview template, countdown script) are declared in the hidden
+  `pagebuilder_preview` parameter, the format of page-builder-widget 2.0; `etc/widget.xml` uses Magento's own widget
+  schema.
+- Products: only the 350 × 250 product image is resized (`ProductData::getProductById($id, ['mageos_small_image'])`).
+- `Block\Widget\Products`: the constructor takes `ViewModel\ProductAvailability` (before `$data`), which decides which
+  products are skipped; `getAllItems()` returns the rows with an existing product, also those the storefront skips.
+- README: screenshots in `docs/images` updated, with new ones for the tabs and the Page Builder preview options.
+
+### Fixed
+- The demo page command logged "There is no such media asset with path wysiwyg/mageos_widget_examples/…svg"
+  (CRITICAL) each time it saved the page: Magento's media content sync looks up the images of saved content in the
+  media gallery, and the demo images were only written to the media folder. They are now registered in the media
+  gallery (`Model\Demo\DemoImageAssets`; Magento's synchronizer can't read SVG files) and `--remove` deletes them
+  there too. Without the media gallery modules (suggested in `composer.json`) the images are not registered; the
+  demo command and `--remove` still work (tested with all `Magento_MediaGallery*`, `Magento_MediaContent*` and
+  `Magento_AdobeStock*` modules disabled).
+
 ## [0.1.0] - 2026-12-04
 
 ### Added
@@ -21,5 +56,6 @@ All notable changes to this module are documented in this file. The format is ba
   can show, or the SKUs given with `--products`.
 - Unit tests for the video URL parsing, the parameter helpers, the demo page content and the demo images.
 
-[Unreleased]: https://github.com/yuriy-boyko/mageos-module-widget-examples/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/yuriy-boyko/mageos-module-widget-examples/compare/0.1.1...HEAD
+[0.1.1]: https://github.com/yuriy-boyko/mageos-module-widget-examples/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/yuriy-boyko/mageos-module-widget-examples/releases/tag/0.1.0

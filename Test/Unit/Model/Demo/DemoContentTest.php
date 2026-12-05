@@ -29,7 +29,7 @@ class DemoContentTest extends TestCase
             }
         }
 
-        self::assertCount(8, $types);
+        self::assertCount(12, $types);
         $withFile = (new DemoContent())->getSections([], [], 'https://example.com/a.mp4', new \DateTimeImmutable());
         $videos = array_values(array_filter($withFile, static fn (array $s): bool => $s['title'] === 'Video'))[0];
         self::assertCount(4, $videos['widgets']);

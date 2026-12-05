@@ -28,7 +28,7 @@ $count = (int)$block->getData('count');
 <?php if ($block->getData('show_dots')): ?>
     <div class="mwe-slider__dots">
         <?php for ($i = 0; $i < $count; $i++): ?>
-            <button type="button" class="mwe-slider__dot<?= $i === 0 ? ' is-active' : '' ?>" data-mwe-dot="<?= $i ?>"
+            <button type="button" class="mwe-slider__dot<?= $i === 0 ? ' is-active' : '' ?>" data-mwe-dot="<?= (int)$i ?>"
                     aria-controls="<?= $escaper->escapeHtmlAttr($trackId) ?>"
                     aria-label="<?= $escaper->escapeHtmlAttr(__('Go to slide %1', $i + 1)) ?>"
                     <?= $i === 0 ? 'aria-current="true"' : '' ?>></button>

@@ -12,8 +12,11 @@
         "magento/module-cms": "*",
         "magento/module-store": "*",
         "magento/module-widget": "*",
-        "mage-os/module-advanced-widget": "*",
-        "mage-os/module-page-builder-widget": "*"
+        "mage-os/module-advanced-widget": "^2.0",
+        "mage-os/module-page-builder-widget": "^2.0"
+    },
+    "suggest": {
+        "magento/module-media-gallery-api": "The demo page command registers its images in the media gallery (no \"no such media asset\" errors when the page is saved)"
     },
     "authors": [
         {

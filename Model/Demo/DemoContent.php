@@ -187,7 +187,7 @@ class DemoContent
                 ]];
         }
 
-        $sections[] = ['title' => 'Countdown', 'note' => 'Running (also in the Page Builder stage, with previewJs), '
+        $sections[] = ['title' => 'Countdown', 'note' => 'Running (also in the Page Builder stage, with its js preview option), '
             . 'without seconds, and over (shows its "over" text).',
             'widgets' => [
                 [self::NS . 'Countdown', [
@@ -204,6 +204,47 @@ class DemoContent
                     'show_seconds' => '1',
                 ]],
             ]];
+
+        $tabs = [
+            ['title' => 'Description', 'content' => '<p>Tabs switch <strong>without JavaScript</strong>.</p>'],
+            ['title' => 'Care', 'content' => '<ul><li>Hand wash</li><li>Dry flat</li></ul>'],
+            ['title' => 'Shipping', 'content' => '<p>Two to five working days.</p>'],
+        ];
+        $sections[] = ['title' => 'Stage preview options', 'note' => 'Each widget here shows one more preview option; open '
+            . 'the page in Page Builder to compare. Tabs: the stage shows every tab (css). Announcement bars: the fixed '
+            . 'one is at the bottom of the screen, the stage shows it in the content (arguments). Scheduled banners: the '
+            . 'second one starts in three days, so only the stage shows it, with a note (block). Product showcase: the '
+            . 'stage also lists products the storefront skips (templates and objects).',
+            'widgets' => array_merge([
+                [self::NS . 'Tabs', [
+                    'template' => self::TEMPLATE . 'tabs.phtml', 'heading' => 'Product details', 'repeatable_tabs' => $tabs,
+                ]],
+                [self::NS . 'Announcement', [
+                    'template' => self::TEMPLATE . 'announcement.phtml', 'text' => 'Free shipping on orders over 50.',
+                    'link_label' => 'Details', 'link' => '/', 'position' => 'inline',
+                ]],
+                [self::NS . 'Announcement', [
+                    'template' => self::TEMPLATE . 'announcement.phtml',
+                    'text' => 'A fixed bar: at the bottom of the screen, with a close button.', 'link_label' => '',
+                    'link' => '', 'position' => 'fixed',
+                ]],
+                [self::NS . 'ScheduledBanner', [
+                    'template' => self::TEMPLATE . 'scheduled-banner.phtml', 'heading' => 'Shown now',
+                    'text' => 'Until next week.', 'button_label' => 'Shop now', 'link' => '/',
+                    'show_from' => $date('-1 day'), 'show_until' => $date('+7 days'),
+                ]],
+                [self::NS . 'ScheduledBanner', [
+                    'template' => self::TEMPLATE . 'scheduled-banner.phtml', 'heading' => 'Weekend sale',
+                    'text' => 'Starts in three days: the storefront doesn\'t show it yet.', 'button_label' => '',
+                    'link' => '', 'show_from' => $date('+3 days'), 'show_until' => $date('+5 days'),
+                ]],
+            ], $rows ? [
+                [self::NS . 'ProductShowcase', [
+                    'template' => self::TEMPLATE . 'products.phtml', 'heading' => 'Showcase',
+                    'repeatable_products' => $rows, 'columns' => count($rows) >= 5 ? '5' : '4',
+                ]],
+            ] : []),
+        ];
 
         return $sections;
     }

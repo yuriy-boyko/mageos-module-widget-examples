@@ -1,0 +1,52 @@
+<?php
+/**
+ * Stage preview of the product showcase (the "templates" and "objects" preview options in etc/widget.xml): every
+ * picked product, also those the storefront skips, which are dimmed and say why. The reason comes from the
+ * "availability" view model, which the stage adds to the block (objects); the storefront template doesn't need it.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\ProductShowcase $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \MageOS\WidgetExamples\ViewModel\ProductAvailability|null $availability */
+$availability = $block->getData('availability');
+$items = $block->getAllItems();
+if (!$items || !$availability instanceof \MageOS\WidgetExamples\ViewModel\ProductAvailability) {
+    return;
+}
+$heading = $block->getText('heading');
+$columns = (int)$block->getOption('columns', ['2', '3', '4', '5'], '4');
+?>
+<section class="mwe-products" style="--mwe-columns: <?= (int)$columns ?>">
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <ul class="mwe-products__grid">
+        <?php foreach ($items as $item): ?>
+            <?php
+            /** @var \Magento\Catalog\Model\Product $product */
+            $product = $item['product'];
+            $reason = $availability->getHiddenReason($product);
+            ?>
+            <li class="mwe-product<?= $reason !== '' ? ' mwe-product--hidden' : '' ?>">
+                <span class="mwe-product__link">
+                    <span class="mwe-product__media">
+                        <img class="mwe-product__image" src="<?= $escaper->escapeUrl((string)$product->getData('mageos_small_image')) ?>" alt="">
+                        <?php if ($item['badge'] !== ''): ?>
+                            <span class="mwe-product__badge"
+                                  <?php if ($item['badge_color'] !== ''): ?>style="background: <?= $escaper->escapeHtmlAttr($item['badge_color']) ?>"<?php endif; ?>>
+                                <?= $escaper->escapeHtml($item['badge']) ?>
+                            </span>
+                        <?php endif; ?>
+                    </span>
+                    <span class="mwe-product__name"><?= $escaper->escapeHtml((string)$product->getName()) ?></span>
+                    <span class="mwe-product__price"><?= $escaper->escapeHtml($block->getPrice($product)) ?></span>
+                    <?php if ($reason !== ''): ?>
+                        <span class="mwe-product__hidden" data-mwe-hidden-reason>
+                            <?= $escaper->escapeHtml(__('Not shown on the storefront: %1', $reason)) ?>
+                        </span>
+                    <?php endif; ?>
+                </span>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>

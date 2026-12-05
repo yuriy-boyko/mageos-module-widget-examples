@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace MageOS\WidgetExamples\Test\Unit\Block;
 
+use MageOS\WidgetExamples\Block\Widget\Announcement;
 use MageOS\WidgetExamples\Block\Widget\Banner;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -47,6 +48,24 @@ class AbstractWidgetTest extends TestCase
         self::assertSame(5, $block->getNumber('empty', 1, 10, 5));
         self::assertMatchesRegularExpression('/^mwe-[a-f0-9]{10}-track$/', $block->getElementId('track'));
         self::assertSame($block->getElementId('track'), $block->getElementId('track'));
+    }
+
+    public function testAnnouncementIsFixedOnlyForTheKnownValue(): void
+    {
+        $announcement = static fn (string $position): Announcement => new class ($position) extends Announcement {
+            public function __construct(private readonly string $position) // phpcs:ignore
+            {
+            }
+
+            public function getText(string $field): string
+            {
+                return $field === 'position' ? $this->position : '';
+            }
+        };
+
+        self::assertTrue($announcement('fixed')->isFixed());
+        self::assertFalse($announcement('inline')->isFixed());
+        self::assertFalse($announcement('sticky')->isFixed());
     }
 
     /**

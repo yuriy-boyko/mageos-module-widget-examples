@@ -1,7 +1,7 @@
 <?php
 /**
  * Example: Countdown. The time left is rendered on the server; js/countdown.js keeps it running. The same script is
- * declared as previewJs in etc/widget.xml, so the countdown also runs in the stage of Page Builder.
+ * declared as the "js" preview option in etc/widget.xml, so the countdown also runs in the stage of Page Builder.
  *
  * @var \MageOS\WidgetExamples\Block\Widget\Countdown $block
  * @var \Magento\Framework\Escaper $escaper
@@ -32,7 +32,7 @@ if ($block->getFlag('show_seconds', true)) {
     <div class="mwe-countdown__clock" role="timer" <?= $left === null ? 'hidden' : '' ?>>
         <?php foreach ($units as $unit => $label): ?>
             <span class="mwe-countdown__unit">
-                <span class="mwe-countdown__value" data-mwe-unit="<?= $escaper->escapeHtmlAttr($unit) ?>"><?= $left === null ? '0' : sprintf($unit === 'days' ? '%d' : '%02d', $left[$unit]) ?></span>
+                <span class="mwe-countdown__value" data-mwe-unit="<?= $escaper->escapeHtmlAttr($unit) ?>"><?= /* @noEscape */ $left === null ? '0' : sprintf($unit === 'days' ? '%d' : '%02d', $left[$unit]) ?></span>
                 <span class="mwe-countdown__label"><?= $escaper->escapeHtml($label) ?></span>
             </span>
         <?php endforeach; ?>

@@ -1,0 +1,36 @@
+<?php
+/**
+ * Example: Tabs. Repeatable rows (title, rich text). The tabs are radio inputs with labels, switched by CSS: no
+ * JavaScript, the first tab open. The Page Builder stage adds css/tabs-preview.css (the "css" preview option in
+ * etc/widget.xml), which shows every tab under its title: the preview can't be clicked.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Tabs $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tabs = array_values(array_filter(
+    $block->getRepeatableField('repeatable_tabs'),
+    static fn (array $row): bool => trim((string)($row['title'] ?? '')) !== ''
+));
+if (!$tabs) {
+    return;
+}
+$heading = $block->getText('heading');
+$name = $block->getElementId('tabs');
+?>
+<section class="mwe-tabs">
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <div class="mwe-tabs__list">
+        <?php foreach ($tabs as $index => $tab): ?>
+            <?php $id = $name . '-' . (int)$index; ?>
+            <input class="mwe-tabs__input mwe-visually-hidden" type="radio"
+                   name="<?= $escaper->escapeHtmlAttr($name) ?>" id="<?= $escaper->escapeHtmlAttr($id) ?>"
+                   <?= $index === 0 ? 'checked' : '' ?>>
+            <label class="mwe-tabs__tab" for="<?= $escaper->escapeHtmlAttr($id) ?>">
+                <?= $escaper->escapeHtml((string)$tab['title']) ?>
+            </label>
+            <div class="mwe-tabs__panel"><?= /* @noEscape */ $block->getRowHtml($tab, 'content') ?></div>
+        <?php endforeach; ?>
+    </div>
+</section>

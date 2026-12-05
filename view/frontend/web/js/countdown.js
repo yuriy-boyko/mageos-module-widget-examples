@@ -1,6 +1,6 @@
 /**
  * Countdown widget of MageOS_WidgetExamples: keeps the time rendered by the server running, and shows the "over"
- * text (or hides the widget) at the end. Also declared as previewJs in etc/widget.xml, so it runs in the stage preview
+ * text (or hides the widget) at the end. Also the "js" preview option in etc/widget.xml, so it runs in the stage preview
  * of Page Builder, where it is loaded after the widget's HTML. Plain JavaScript, no dependencies.
  */
 (function () {

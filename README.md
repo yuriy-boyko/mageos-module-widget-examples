@@ -2,7 +2,8 @@
 
 Example CMS widgets built with [mage-os/module-advanced-widget](https://github.com/mage-os/module-advanced-widget) and
 [mage-os/module-page-builder-widget](https://github.com/mage-os/module-page-builder-widget): a hero banner, two
-sliders, a video, cards, an FAQ, a product list and a countdown.
+sliders, a video, cards, an FAQ, a product list and a countdown, plus four widgets that show the stage preview
+options of page-builder-widget (tabs, an announcement bar, a scheduled banner and a product showcase).
 
 The module has two jobs:
 
@@ -24,7 +25,7 @@ Tailwind, RequireJS or jQuery, and no theme build step.
 ![Page Builder shows the real widget, not a placeholder](docs/images/page-builder.webp)
 
 <details>
-<summary><strong>More screenshots</strong> (9)</summary>
+<summary><strong>More screenshots</strong> (11)</summary>
 
 ![Sliders with captions, buttons and autoplay](docs/images/slider.webp)
 
@@ -39,6 +40,10 @@ Tailwind, RequireJS or jQuery, and no theme build step.
 ![Hand-picked products with coloured badges](docs/images/products.webp)
 
 ![Countdown timers in the store's time zone](docs/images/countdown.webp)
+
+![Tabs that switch without JavaScript](docs/images/tabs.webp)
+
+![An example of every Page Builder preview option](docs/images/preview-options.webp)
 
 ![Repeatable rows: add, sort and remove slides](docs/images/edit-widget.webp)
 
@@ -62,17 +67,22 @@ Editors find them in Page Builder's **CMS Widget** element and in the editor's "
 | **Hero Banner** | Image (another one for phones), heading, text and button, with position, text colour, overlay and height options | `Image` and `TextArea` fields, Title separators, select parameters, `getPreparedUrl()` links |
 | **Basic Slider** | Images one at a time, optional links, arrows and dots | A repeatable field (image and text rows), Yes/No parameters, the slider script |
 | **Advanced Slider** | Slides with a caption and a button, 1–4 per view (1–2 on phones), gap, autoplay, loop; on phones each slide becomes a card (image on top, caption below) | Repeatable rows with `image`, `textarea`, `select` and `colorpicker` fields, responsive layout from parameters |
-| **Video** | YouTube, Vimeo or a video file; the YouTube/Vimeo player loads only when the visitor presses play | Parsing an editor's URL, privacy-friendly embeds, **`previewTemplates`** (the stage shows a poster, never a player) |
+| **Video** | YouTube, Vimeo or a video file; the YouTube/Vimeo player loads only when the visitor presses play | Parsing an editor's URL, privacy-friendly embeds, a preview template (**`templates`** preview option: the stage shows a poster, never a player) |
 | **Cards** | A grid of cards with an image, a title, rich text and a link | Repeatable rows with a `wysiwyg` field (`getRowHtml()` sanitizes it) |
 | **FAQ** | Questions that open and close, one at a time if wanted | A `Wysiwyg` parameter, `wysiwyg` row fields, native `<details>` (no JavaScript at all) |
 | **Products** | Products picked one by one, with an optional coloured badge | The `product` row field and `ViewModel\ProductData`; store view prices, skipping disabled or invisible products |
-| **Countdown** | Days, hours, minutes and seconds until a date | Dates in the store view's time zone, **`previewJs`** (the countdown runs in the stage too) |
+| **Countdown** | Days, hours, minutes and seconds until a date | Dates in the store view's time zone, the **`js`** preview option (the countdown runs in the stage too) |
+| **Tabs** | Contents in tabs, switched without JavaScript (radio inputs and CSS) | A `wysiwyg` row field, the **`css`** preview option (the stage shows every tab) |
+| **Announcement Bar** | A short text with a link, in the content or fixed at the bottom of the screen (with a close button) | The **`arguments`** preview option (the stage shows the bar in the content) |
+| **Scheduled Banner** | A heading, text and button shown only between two dates | Dates in the store view's time zone, the **`block`** preview option (the stage always shows it, with a note) |
+| **Product Showcase** | The products widget, whose stage preview also lists the products the storefront skips | The **`templates`** and **`objects`** preview options (a preview template with a view model) |
 
 ## 🖥 Demo page
 
-One command creates a CMS page with every widget in its main variants (17 widgets: banner positions and colours,
+One command creates a CMS page with every widget in its main variants (23 widgets: banner positions and colours,
 both sliders with different layouts, YouTube and Vimeo, boxed and plain cards, both FAQ modes, products, running and
-finished countdowns), each group with a heading and a note on what to look at:
+finished countdowns, and the preview option widgets: tabs, an inline and a fixed announcement bar, a current and a
+future scheduled banner, a product showcase), each group with a heading and a note on what to look at:
 
 ```
 bin/magento mageos:widget-examples:demo
@@ -88,7 +98,9 @@ bin/magento mageos:widget-examples:demo
 The page is built like Page Builder saves it, so it can be opened and edited in Page Builder too, and all previews
 show in the stage. The images are illustrations drawn by the module (`Model/Demo/ImageGenerator.php`: mountains at
 dusk, an ocean sunset, dunes, an aurora, an abstract gradient and a misty forest), written as SVG files to
-`pub/media/wysiwyg/mageos_widget_examples`, so the demo needs no sample data and no image licences.
+`pub/media/wysiwyg/mageos_widget_examples`, so the demo needs no sample data and no image licences. When the media
+gallery modules are installed, the images are also registered in the media gallery (so Magento can link them to the
+page), and `--remove` deletes them there too.
 
 ## 👀 In the Page Builder stage
 
@@ -100,7 +112,22 @@ Page Builder shows each widget as the storefront renders it, with the theme of t
 - **Video** uses a preview template (`video-preview.phtml`): the stage shows the poster and what will play, and makes
   no request to YouTube or Vimeo.
 - **FAQ** uses `<details>`, which works without scripts.
-- **Countdown** declares its own script as `previewJs`, so the time keeps running in the stage.
+- **Countdown** declares its own script as the `js` preview option, so the time keeps running in the stage.
+
+The preview options are the data of a hidden `pagebuilder_preview` parameter in `etc/widget.xml`, which uses
+Magento's own widget schema. Each option has an example, with the problem it solves:
+
+| Option | Widget | Without it, the stage would... | With it |
+| --- | --- | --- | --- |
+| `templates` | Video | load the YouTube or Vimeo player while editing | `video-preview.phtml` shows the poster and what will play |
+| `js` | Countdown | show the time left when the page was rendered, frozen | `countdown.js` runs in that preview (scripts are turned on for it only) |
+| `css` | Tabs | show only the first tab: the preview can't be clicked | `css/tabs-preview.css` shows every tab under its title |
+| `arguments` | Announcement Bar | show nothing for a fixed bar: it takes no room, so the preview has no height | `position` is set to `inline` for the stage |
+| `block` | Scheduled Banner | show "no content" for a banner outside its dates, which can't be checked before it starts | `ScheduledBannerPreview` always renders it, with a note on when the storefront shows it |
+| `objects` (with `templates`) | Product Showcase | leave out disabled, invisible or other-website products without a word | `product-showcase-preview.phtml` lists them dimmed, with the reason from `ViewModel\ProductAvailability` |
+
+Use the cheapest option that solves the problem: nothing, then `templates` or `css`, then `arguments`, `objects` or
+`block`, and `js` last (it runs in a frame with the admin's origin).
 
 See mage-os/module-page-builder-widget's `doc/widgets-with-previews.md` for how previews work and how to write
 widgets for them.
@@ -111,11 +138,14 @@ widgets for them.
 Block/Widget/AbstractWidget.php    base block: advanced-widget's helpers + getOption(), getFlag(), getNumber(), getSafeColor(), getElementId()
 Block/Widget/<Widget>.php          one block class per widget (Magento identifies a widget by its class)
 Block/Widget/Row/<Row>.php         the fields of each repeatable row (Rows subclasses)
+Block/Widget/ScheduledBannerPreview.php  the stage block of the scheduled banner (block preview option)
+ViewModel/ProductAvailability.php  why a product isn't shown in the store view (products widgets, objects preview option)
 Model/VideoSource.php              YouTube / Vimeo / file URL parsing, embed and thumbnail URLs
 Model/Demo/, Console/Command/      the demo page command (bin/magento mageos:widget-examples:demo)
 etc/widget.xml                     the widgets, their parameters and preview options
-view/frontend/templates/widget/    one template per widget, plus slider-controls.phtml and video-preview.phtml
-view/frontend/web/css/widgets.css  all styles (mwe- class names)
+view/frontend/templates/widget/    one template per widget, plus slider-controls.phtml and the preview templates
+                                   video-preview.phtml and product-showcase-preview.phtml
+view/frontend/web/css/widgets.css  all styles (mwe- class names); tabs-preview.css: stage only (css preview option)
 view/frontend/web/js/              slider.js, video.js, countdown.js
 view/frontend/layout/default.xml   adds the styles and scripts to every page
 Test/Unit/                         unit tests
@@ -132,7 +162,8 @@ Patterns worth copying:
 - **Render the first state on the server.** The first slide, the poster, the closed answers, the time left: visible
   before any script runs, on the storefront and in the stage.
 - **Hide nothing that only a script would show** without a CSS fallback; use preview options only where a widget
-  really can't be previewed as it is (the video player, the running countdown).
+  really can't be previewed as it is (the video player, the running countdown, tabs that can't be clicked, a fixed
+  bar, a banner outside its dates, products the storefront skips).
 
 ## 🎨 Styling
 
@@ -165,6 +196,8 @@ They are small; a store that uses only some widgets can remove the others' files
 - The sliders are left-to-right only (no RTL).
 - The countdown shown by the server is the time left when the page was built; on a page from the full page cache the
   script corrects it at once (without JavaScript the cached value stays).
+- A scheduled banner starts or stops showing on a page from the full page cache only when that page's cache is cleaned
+  (a cache flush, saving the page, or the cache lifetime running out); until then the cached page keeps it as it was.
 - `ProductData` of mage-os/module-advanced-widget gives 350 × 250 images, so the product images are 7:5.
 
 ## 🔧 Installation
@@ -180,7 +213,12 @@ They are small; a store that uses only some widgets can remove the others' files
     bin/magento setup:upgrade
     ```
 
-Requires mage-os/module-advanced-widget and mage-os/module-page-builder-widget (installed by composer).
+Requires mage-os/module-advanced-widget 2.0 and mage-os/module-page-builder-widget 2.0 (installed by composer): the
+widgets use the text and HTML helpers of advanced-widget 2.0 and the storefront previews of page-builder-widget 2.0.
+
+Magento's media gallery modules (`Magento_MediaGallery*`, `Magento_MediaContent*`, enabled by default) should stay
+enabled: the demo command registers its images there. Disabling them is supported but not recommended: the demo
+page is then created and removed as usual, only without media gallery entries for its images.
 
 ## 🧪 Tests
 

@@ -1,0 +1,21 @@
+/*
+ * Page Builder stage only (the "css" preview option of the tabs widget in etc/widget.xml): the preview can't be
+ * clicked, so every tab is shown, its content under its title. Never loaded on the storefront.
+ */
+.mwe-tabs__list {
+    display: block;
+}
+
+.mwe-tabs__tab {
+    border-bottom: 0;
+    display: block;
+    font-weight: 600;
+    padding-left: 0;
+}
+
+.mwe-tabs__panel {
+    border-top: 0;
+    display: block;
+    margin-bottom: var(--mwe-space);
+    padding-top: 0;
+}

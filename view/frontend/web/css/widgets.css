@@ -24,6 +24,22 @@
     width: 1px;
 }
 
+/*
+ * Inputs hidden this way (tabs, the close button of the announcement bar): themes style inputs with more specific
+ * rules (Luma: position: relative and a margin on checkboxes and radios, a focus glow), so these win over them. The
+ * focus shows on the input's label instead.
+ */
+input.mwe-visually-hidden[type] {
+    clip-path: inset(50%);
+    margin: -1px;
+    position: absolute;
+}
+
+input.mwe-visually-hidden[type]:focus {
+    box-shadow: none;
+    outline: none;
+}
+
 .mwe-heading {
     font-size: 1.5em;
     font-weight: 600;
@@ -769,6 +785,149 @@ a.mwe-card__media:hover .mwe-card__image { transform: scale(1.04); }
 .mwe-countdown__end {
     font-size: .875em;
     opacity: .7;
+}
+
+/* ------------------------------------------------------------------------------------------------ Tabs */
+/* radio inputs switch the tabs: labels in the first line (order 0), the open panel below them (order 1) */
+.mwe-tabs { margin: 0 0 calc(var(--mwe-space) * 2); }
+
+.mwe-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.mwe-tabs__tab {
+    border-bottom: 2px solid transparent;
+    color: var(--mwe-muted);
+    cursor: pointer;
+    margin: 0;
+    padding: .75em 1em;
+}
+
+.mwe-tabs__panel {
+    border-top: 1px solid var(--mwe-border);
+    display: none;
+    order: 1;
+    padding: var(--mwe-space) 0;
+    width: 100%;
+}
+
+.mwe-tabs__panel > :first-child { margin-top: 0; }
+.mwe-tabs__panel > :last-child { margin-bottom: 0; }
+
+.mwe-tabs__input:checked + .mwe-tabs__tab {
+    border-bottom-color: var(--mwe-accent);
+    color: inherit;
+    font-weight: 600;
+}
+
+.mwe-tabs__input:checked + .mwe-tabs__tab + .mwe-tabs__panel { display: block; }
+
+.mwe-tabs__input:focus-visible + .mwe-tabs__tab {
+    outline: 2px solid var(--mwe-accent);
+    outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------------------------------------ Announcement */
+.mwe-announcement { margin: 0 0 var(--mwe-space); }
+
+.mwe-announcement__bar {
+    align-items: center;
+    background: var(--mwe-accent);
+    border-radius: var(--mwe-radius);
+    color: var(--mwe-accent-contrast);
+    display: flex;
+    gap: var(--mwe-space);
+    justify-content: center;
+    padding: .75em 1em;
+}
+
+.mwe-announcement__text {
+    margin: 0;
+    text-align: center;
+}
+
+.mwe-announcement .mwe-announcement__link:is(:link, :visited, :hover, :active) {
+    color: inherit;
+    font-weight: 600;
+    margin-left: .5em;
+    text-decoration: underline;
+}
+
+.mwe-announcement--fixed { margin: 0; }
+
+.mwe-announcement--fixed .mwe-announcement__bar {
+    border-radius: 0;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    z-index: 40;
+}
+
+.mwe-announcement__close {
+    cursor: pointer;
+    font-size: 1.5em;
+    line-height: 1;
+    margin: 0;
+    opacity: .8;
+}
+
+.mwe-announcement__close:hover { opacity: 1; }
+.mwe-announcement__toggle:checked + .mwe-announcement__bar { display: none; }
+
+.mwe-announcement__toggle:focus-visible + .mwe-announcement__bar .mwe-announcement__close {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------------------------------------ Scheduled banner */
+.mwe-scheduled { margin: 0 0 calc(var(--mwe-space) * 2); }
+
+.mwe-scheduled__body {
+    background: #f3f4f6;
+    border-radius: var(--mwe-radius);
+    padding: calc(var(--mwe-space) * 2);
+    text-align: center;
+}
+
+.mwe-scheduled__heading {
+    font-size: 1.75em;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 .5em;
+}
+
+.mwe-scheduled__text { margin: 0 0 var(--mwe-space); }
+
+/* only in the Page Builder stage (ScheduledBannerPreview) */
+.mwe-scheduled__note {
+    background: #fef3c7;
+    border-left: 4px solid #d97706;
+    color: #78350f;
+    font-size: .875em;
+    margin: 0 0 .5em;
+    padding: .5em .75em;
+}
+
+.mwe-scheduled__note[data-mwe-schedule="showing"] {
+    background: #dcfce7;
+    border-left-color: #16a34a;
+    color: #14532d;
+}
+
+/* Product showcase: the products skipped by the storefront, in the Page Builder stage only */
+.mwe-product--hidden .mwe-product__media,
+.mwe-product--hidden .mwe-product__name,
+.mwe-product--hidden .mwe-product__price { opacity: .45; }
+
+.mwe-product__hidden {
+    color: #b91c1c;
+    display: block;
+    font-size: .875em;
+    font-weight: 600;
+    margin-top: .25em;
 }
 
 @media (prefers-reduced-motion: reduce) {

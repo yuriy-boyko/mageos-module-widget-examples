@@ -15,12 +15,14 @@ class DemoImages
 
     public function __construct(
         private readonly Filesystem $filesystem,
-        private readonly ImageGenerator $imageGenerator
+        private readonly ImageGenerator $imageGenerator,
+        private readonly DemoImageAssets $assets
     ) {
     }
 
     /**
-     * Writes the images (again) and returns their paths as the media gallery inserts them (/media/...)
+     * Writes the images (again), registers them in the media gallery and returns their paths as the media gallery
+     * inserts them (/media/...)
      *
      * @return array<string, string> image key => path
      */
@@ -28,11 +30,14 @@ class DemoImages
     {
         $media = $this->filesystem->getDirectoryWrite(DirectoryList::MEDIA);
         $images = [];
+        $files = [];
         foreach ($this->imageGenerator->all() as $key => $svg) {
             $path = self::IMAGE_DIR . '/' . $key . '.svg';
             $media->writeFile($path, $svg);
             $images[$key] = '/media/' . $path;
+            $files[$path] = $svg;
         }
+        $this->assets->register($files);
 
         return $images;
     }
@@ -41,6 +46,10 @@ class DemoImages
     {
         $media = $this->filesystem->getDirectoryWrite(DirectoryList::MEDIA);
         if ($media->isDirectory(self::IMAGE_DIR)) {
+            $this->assets->remove(array_map(
+                static fn (string $file): string => self::IMAGE_DIR . '/' . basename($file),
+                $media->read(self::IMAGE_DIR)
+            ));
             $media->delete(self::IMAGE_DIR);
         }
     }

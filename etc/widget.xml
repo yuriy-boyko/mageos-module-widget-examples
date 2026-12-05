@@ -1,10 +1,11 @@
 <?xml version="1.0"?>
 <!--
-  Example widgets. The schema of mage-os/module-page-builder-widget allows the preview options
-  (previewTemplates, previewJs, ...) used by the video and countdown widgets.
+  Example widgets. Six of them declare stage preview options of mage-os/module-page-builder-widget in their hidden
+  "pagebuilder_preview" parameter, one option each: video (templates), countdown (js), tabs (css), announcement bar
+  (arguments), scheduled banner (block), product showcase (objects, with templates).
 -->
 <widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="urn:magento:module:MageOS_PageBuilderWidget:etc/widget.xsd">
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
     <widget id="mageos_example_banner" class="MageOS\WidgetExamples\Block\Widget\Banner"
             placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
         <label translate="true">Example: Hero Banner</label>
@@ -432,11 +433,17 @@
                     </option>
                 </options>
             </parameter>
+            <!-- The stage of Page Builder shows a poster instead of a player: no requests to YouTube or Vimeo while editing -->
+            <parameter name="pagebuilder_preview" xsi:type="block" visible="false">
+                <block class="MageOS\PageBuilderWidget\Block\Adminhtml\Widget\PreviewOptions">
+                    <data>
+                        <item name="templates" xsi:type="array">
+                            <item name="MageOS_WidgetExamples::widget/video.phtml" xsi:type="string">MageOS_WidgetExamples::widget/video-preview.phtml</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
         </parameters>
-        <!-- The stage of Page Builder shows a poster instead of a player: no requests to YouTube or Vimeo while editing -->
-        <previewTemplates>
-            <previewTemplate name="MageOS_WidgetExamples::widget/video.phtml" xsi:type="string">MageOS_WidgetExamples::widget/video-preview.phtml</previewTemplate>
-        </previewTemplates>
     </widget>
     <widget id="mageos_example_cards" class="MageOS\WidgetExamples\Block\Widget\Cards"
             placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
@@ -609,8 +616,190 @@
                     </option>
                 </options>
             </parameter>
+            <!-- countdown.js runs in the stage preview too, so the countdown ticks while editing -->
+            <parameter name="pagebuilder_preview" xsi:type="block" visible="false">
+                <block class="MageOS\PageBuilderWidget\Block\Adminhtml\Widget\PreviewOptions">
+                    <data>
+                        <item name="js" xsi:type="string">MageOS_WidgetExamples::js/countdown.js</item>
+                    </data>
+                </block>
+            </parameter>
         </parameters>
-        <!-- countdown.js runs in the stage preview too, so the countdown ticks while editing -->
-        <previewJs>MageOS_WidgetExamples::js/countdown.js</previewJs>
+    </widget>
+    <!-- The widgets below each show one more stage preview option (see the comment at the top) -->
+    <widget id="mageos_example_tabs" class="MageOS\WidgetExamples\Block\Widget\Tabs"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Tabs</label>
+        <description translate="true">Contents in tabs, switched without JavaScript. The stage shows every tab.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/tabs.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="repeatable_tabs" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Tabs</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\Tab"/>
+            </parameter>
+            <!-- css: the stage can't be clicked, so its style sheet shows every tab under its title -->
+            <parameter name="pagebuilder_preview" xsi:type="block" visible="false">
+                <block class="MageOS\PageBuilderWidget\Block\Adminhtml\Widget\PreviewOptions">
+                    <data>
+                        <item name="css" xsi:type="string">MageOS_WidgetExamples::css/tabs-preview.css</item>
+                    </data>
+                </block>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_announcement" class="MageOS\WidgetExamples\Block\Widget\Announcement"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Announcement Bar</label>
+        <description translate="true">A short text with a link, in the content or fixed at the bottom of the screen.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/announcement.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="text" xsi:type="text" required="true" visible="true" sort_order="10">
+                <label translate="true">Text</label>
+            </parameter>
+            <parameter name="link_label" xsi:type="text" required="false" visible="true" sort_order="20">
+                <label translate="true">Link Text</label>
+            </parameter>
+            <parameter name="link" xsi:type="text" required="false" visible="true" sort_order="30">
+                <label translate="true">Link</label>
+                <description translate="true">A store path (e.g. sale.html) or a full URL.</description>
+            </parameter>
+            <parameter name="position" xsi:type="select" required="true" visible="true" sort_order="40">
+                <label translate="true">Position</label>
+                <description translate="true">Fixed: at the bottom of the screen, with a close button. The Page Builder stage always shows it in the content.</description>
+                <options>
+                    <option name="inline" value="inline" selected="true">
+                        <label translate="true">In the content</label>
+                    </option>
+                    <option name="fixed" value="fixed">
+                        <label translate="true">Fixed at the bottom of the screen</label>
+                    </option>
+                </options>
+            </parameter>
+            <!-- arguments: a fixed bar takes no room, so its preview would have no height; the stage shows it inline -->
+            <parameter name="pagebuilder_preview" xsi:type="block" visible="false">
+                <block class="MageOS\PageBuilderWidget\Block\Adminhtml\Widget\PreviewOptions">
+                    <data>
+                        <item name="arguments" xsi:type="array">
+                            <item name="position" xsi:type="string">inline</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_scheduled_banner" class="MageOS\WidgetExamples\Block\Widget\ScheduledBanner"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Scheduled Banner</label>
+        <description translate="true">A banner shown only between two dates. The stage always shows it, with a note on when it shows.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/scheduled-banner.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="text" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Text</label>
+                <block class="MageOS\AdvancedWidget\Block\WidgetField\TextArea"/>
+            </parameter>
+            <parameter name="button_label" xsi:type="text" required="false" visible="true" sort_order="30">
+                <label translate="true">Button Text</label>
+            </parameter>
+            <parameter name="link" xsi:type="text" required="false" visible="true" sort_order="40">
+                <label translate="true">Button Link</label>
+                <description translate="true">A store path (e.g. sale.html) or a full URL.</description>
+            </parameter>
+            <parameter name="show_from" xsi:type="text" required="false" visible="true" sort_order="50">
+                <label translate="true">Show From</label>
+                <description translate="true">Date and time in the time zone of the store view: YYYY-MM-DD HH:MM. Empty: from now.</description>
+            </parameter>
+            <parameter name="show_until" xsi:type="text" required="false" visible="true" sort_order="60">
+                <label translate="true">Show Until</label>
+                <description translate="true">Date and time in the time zone of the store view: YYYY-MM-DD HH:MM. Empty: no end.</description>
+            </parameter>
+            <!-- block: outside its dates the banner renders nothing; the stage block always renders it, with a note -->
+            <parameter name="pagebuilder_preview" xsi:type="block" visible="false">
+                <block class="MageOS\PageBuilderWidget\Block\Adminhtml\Widget\PreviewOptions">
+                    <data>
+                        <item name="block" xsi:type="string">MageOS\WidgetExamples\Block\Widget\ScheduledBannerPreview</item>
+                    </data>
+                </block>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_product_showcase" class="MageOS\WidgetExamples\Block\Widget\ProductShowcase"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Product Showcase</label>
+        <description translate="true">Products picked one by one. The stage also shows the products the storefront skips, and why.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/products.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="repeatable_products" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Products</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\ProductItem"/>
+            </parameter>
+            <parameter name="columns" xsi:type="select" required="true" visible="true" sort_order="30">
+                <label translate="true">Columns (desktop)</label>
+                <options>
+                    <option name="2" value="2">
+                        <label translate="true">2</label>
+                    </option>
+                    <option name="3" value="3">
+                        <label translate="true">3</label>
+                    </option>
+                    <option name="4" value="4" selected="true">
+                        <label translate="true">4</label>
+                    </option>
+                    <option name="5" value="5">
+                        <label translate="true">5</label>
+                    </option>
+                </options>
+            </parameter>
+            <!-- templates + objects: a preview template that lists every picked product, and the view model that says
+                 why the storefront skips one (only the stage needs it) -->
+            <parameter name="pagebuilder_preview" xsi:type="block" visible="false">
+                <block class="MageOS\PageBuilderWidget\Block\Adminhtml\Widget\PreviewOptions">
+                    <data>
+                        <item name="templates" xsi:type="array">
+                            <item name="MageOS_WidgetExamples::widget/products.phtml" xsi:type="string">MageOS_WidgetExamples::widget/product-showcase-preview.phtml</item>
+                        </item>
+                        <item name="objects" xsi:type="array">
+                            <item name="availability" xsi:type="string">MageOS\WidgetExamples\ViewModel\ProductAvailability</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+        </parameters>
     </widget>
 </widgets>

@@ -1,0 +1,33 @@
+<?php
+/**
+ * Example: Scheduled banner. A heading, text and button shown only between two dates (the block renders nothing
+ * outside them). In the Page Builder stage, etc/widget.xml uses another block (the "block" preview option,
+ * ScheduledBannerPreview), which always renders and returns a note on when the storefront shows the banner.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\ScheduledBanner $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$heading = $block->getText('heading');
+$text = $block->getTextWithBreaks('text');
+$buttonLabel = $block->getText('button_label');
+$link = $block->getPreparedUrl($block->getData('link'));
+$note = $block->getScheduleNote();
+?>
+<section class="mwe-scheduled">
+    <?php if ($note !== ''): ?>
+        <p class="mwe-scheduled__note" data-mwe-schedule="<?= $escaper->escapeHtmlAttr($block->getScheduleState()) ?>">
+            <?= $escaper->escapeHtml($note) ?>
+        </p>
+    <?php endif; ?>
+    <div class="mwe-scheduled__body">
+        <?php if ($heading !== ''): ?>
+            <h2 class="mwe-scheduled__heading"><?= $escaper->escapeHtml($heading) ?></h2>
+        <?php endif; ?>
+        <?php if ($text !== ''): ?>
+            <p class="mwe-scheduled__text"><?= /* @noEscape */ $text ?></p>
+        <?php endif; ?>
+        <?php if ($buttonLabel !== '' && $link !== ''): ?>
+            <a class="mwe-button" href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($buttonLabel) ?></a>
+        <?php endif; ?>
+    </div>
+</section>

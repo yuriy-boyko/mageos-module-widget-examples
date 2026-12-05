@@ -1,0 +1,41 @@
+<?php
+/**
+ * Example: Announcement bar. A text with an optional link, in the content or fixed at the bottom of the screen; a
+ * fixed bar has a close button (a checkbox and CSS: closed until the next page). In the Page Builder stage the bar is
+ * always "inline": etc/widget.xml sets the position parameter with the "arguments" preview option, because a fixed
+ * bar takes no room and its preview would have no height.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Announcement $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$text = $block->getText('text');
+if ($text === '') {
+    return;
+}
+$link = $block->getPreparedUrl($block->getData('link'));
+$linkLabel = $block->getText('link_label');
+$fixed = $block->isFixed();
+$toggleId = $block->getElementId('close');
+?>
+<div class="mwe-announcement<?= $fixed ? ' mwe-announcement--fixed' : '' ?>"
+     data-mwe-position="<?= $fixed ? 'fixed' : 'inline' ?>">
+    <?php if ($fixed): ?>
+        <input class="mwe-announcement__toggle mwe-visually-hidden" type="checkbox"
+               id="<?= $escaper->escapeHtmlAttr($toggleId) ?>">
+    <?php endif; ?>
+    <div class="mwe-announcement__bar" role="note">
+        <p class="mwe-announcement__text">
+            <?= $escaper->escapeHtml($text) ?>
+            <?php if ($link !== '' && $linkLabel !== ''): ?>
+                <a class="mwe-announcement__link" href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($linkLabel) ?></a>
+            <?php endif; ?>
+        </p>
+        <?php if ($fixed): ?>
+            <label class="mwe-announcement__close" for="<?= $escaper->escapeHtmlAttr($toggleId) ?>"
+                   title="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">
+                <span aria-hidden="true">&times;</span>
+                <span class="mwe-visually-hidden"><?= $escaper->escapeHtml(__('Close')) ?></span>
+            </label>
+        <?php endif; ?>
+    </div>
+</div>
