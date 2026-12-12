@@ -13,6 +13,14 @@ use Magento\Widget\Helper\Conditions;
  */
 class Countdown extends AbstractWidget
 {
+    /**
+     * Constructor
+     *
+     * @param Conditions $conditionsHelper
+     * @param Context $context
+     * @param TimezoneInterface $timezone
+     * @param array<string,mixed> $data
+     */
     public function __construct(
         Conditions $conditionsHelper,
         Context $context,
@@ -34,7 +42,7 @@ class Countdown extends AbstractWidget
         try {
             $zone = new \DateTimeZone($this->timezone->getConfigTimezone(
                 \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
-                $this->_storeManager->getStore()->getId()
+                (string)$this->_storeManager->getStore()->getId()
             ));
             $date = new \DateTimeImmutable($value, $zone);
         } catch (\Exception $e) {
@@ -45,6 +53,9 @@ class Countdown extends AbstractWidget
     }
 
     /**
+     * The days, hours, minutes and seconds left
+     *
+     * @param int|null $now
      * @return array{days: int, hours: int, minutes: int, seconds: int}|null time left now; null when it is over
      */
     public function getTimeLeft(?int $now = null): ?array
@@ -77,7 +88,7 @@ class Countdown extends AbstractWidget
             null,
             $this->timezone->getConfigTimezone(
                 \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
-                $this->_storeManager->getStore()->getId()
+                (string)$this->_storeManager->getStore()->getId()
             )
         );
     }

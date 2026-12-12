@@ -24,6 +24,12 @@ class DemoImageAssets
     private const DELETE = \Magento\MediaGalleryApi\Api\DeleteAssetsByPathsInterface::class;
     private const FACTORY = \Magento\MediaGalleryApi\Api\Data\AssetInterfaceFactory::class;
 
+    /**
+     * Constructor
+     *
+     * @param ModuleManager $moduleManager
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(
         private readonly ModuleManager $moduleManager,
         private readonly ObjectManagerInterface $objectManager
@@ -31,7 +37,9 @@ class DemoImageAssets
     }
 
     /**
-     * @param array<string, string> $files path in the media folder => SVG content
+     * Adds the images to the media gallery
+     *
+     * @param array<string,string> $files path in the media folder => SVG content
      */
     public function register(array $files): void
     {
@@ -49,7 +57,7 @@ class DemoImageAssets
             $assets[] = $factory->create([
                 'id' => $existing[$path] ?? null,
                 'path' => $path,
-                'title' => basename($path),
+                'title' => substr((string)strrchr('/' . $path, '/'), 1),
                 'source' => 'Local',
                 'hash' => sha1($svg),
                 'contentType' => 'image/svg',
@@ -62,6 +70,8 @@ class DemoImageAssets
     }
 
     /**
+     * Removes the images from the media gallery
+     *
      * @param list<string> $paths paths in the media folder
      */
     public function remove(array $paths): void
@@ -72,16 +82,26 @@ class DemoImageAssets
     }
 
     /**
+     * The size of an SVG image
+     *
+     * @param string $svg
      * @return array{int, int} width and height of the SVG's root element (0 when not given)
      */
     public function getSize(string $svg): array
     {
         $root = preg_match('/<svg\b[^>]*>/', $svg, $match) ? $match[0] : '';
-        $read = static fn (string $name): int => preg_match('/\s' . $name . '="(\d+)/', $root, $value) ? (int)$value[1] : 0;
+        $read = static fn (string $name): int => preg_match(
+            '/\s' . $name . '="(\d+)/',
+            $root,
+            $value
+        ) ? (int)$value[1] : 0;
 
         return [$read('width'), $read('height')];
     }
 
+    /**
+     * Whether the media gallery modules are enabled
+     */
     private function isAvailable(): bool
     {
         return $this->moduleManager->isEnabled(self::MODULE) && interface_exists(self::SAVE);

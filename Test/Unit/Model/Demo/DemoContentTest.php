@@ -38,11 +38,11 @@ class DemoContentTest extends TestCase
 
     public function testPageBuilderMarkupEscapesTitles(): void
     {
-        $html = (new DemoContent())->toPageBuilder([['title' => 'A <b>', 'note' => 'n & m', 'directives' => ['{{widget}}']]]);
+        $html = (new DemoContent())->toPageBuilder([['title' => 'A <b>', 'note' => 'n & m',
+            'directives' => ['{{widget}}']]]);
 
         self::assertStringContainsString('>A &lt;b&gt;</h2>', $html);
         self::assertStringContainsString('<p>n &amp; m</p>', $html);
         self::assertStringContainsString('data-element="main">{{widget}}</div>', $html);
     }
-
 }

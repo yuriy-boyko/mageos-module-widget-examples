@@ -30,6 +30,12 @@ class ScheduledBannerTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider schedules
+     * @param array<string,string> $values
+     * @param string $expected
+     * @return void
+     */
     #[DataProvider('schedules')]
     public function testScheduleState(array $values, string $expected): void
     {
@@ -41,27 +47,35 @@ class ScheduledBannerTest extends TestCase
         $values = ['show_from' => gmdate('Y-m-d H:i', self::NOW + 86400)];
         self::assertSame('', $this->createBlock(ScheduledBanner::class, $values)->getScheduleNote());
 
-        $preview = $this->createBlock(ScheduledBannerPreview::class, $values);
+        $preview = $this->createPreview($values);
         self::assertStringContainsString('Not shown yet', $preview->getScheduleNote(self::NOW));
         self::assertStringContainsString(gmdate('Y-m-d H:i', self::NOW + 86400), $preview->getScheduleNote(self::NOW));
 
-        $over = $this->createBlock(ScheduledBannerPreview::class, ['show_until' => gmdate('Y-m-d H:i', self::NOW - 60)]);
+        $over = $this->createPreview(['show_until' => gmdate('Y-m-d H:i', self::NOW - 60)]);
         self::assertStringContainsString('Not shown any more', $over->getScheduleNote(self::NOW));
-        self::assertSame('Shown on the storefront.', $this->createBlock(ScheduledBannerPreview::class, [])
-            ->getScheduleNote(self::NOW));
+        self::assertSame('Shown on the storefront.', $this->createPreview([])->getScheduleNote(self::NOW));
     }
 
     /**
-     * @param array<string, string> $values parameters; dates in UTC
+     * @param array<string,string> $values parameters; dates in UTC
      */
     private function createBlock(string $class, array $values): ScheduledBanner
     {
         return $class === ScheduledBannerPreview::class
-            ? new class ($values) extends ScheduledBannerPreview {
-                use FixedScheduleValues;
-            }
+            ? $this->createPreview($values)
             : new class ($values) extends ScheduledBanner {
                 use FixedScheduleValues;
             };
+    }
+
+    /**
+     * @param array<string,string> $values parameters; dates in UTC
+     * @return ScheduledBannerPreview
+     */
+    private function createPreview(array $values): ScheduledBannerPreview
+    {
+        return new class ($values) extends ScheduledBannerPreview {
+            use FixedScheduleValues;
+        };
     }
 }

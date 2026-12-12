@@ -22,6 +22,14 @@ class ScheduledBanner extends AbstractWidget
     public const SHOWING = 'showing';
     public const AFTER = 'after';
 
+    /**
+     * Constructor
+     *
+     * @param Conditions $conditionsHelper
+     * @param Context $context
+     * @param TimezoneInterface $timezone
+     * @param array<string,mixed> $data
+     */
     public function __construct(
         Conditions $conditionsHelper,
         Context $context,
@@ -33,6 +41,8 @@ class ScheduledBanner extends AbstractWidget
 
     /**
      * A date parameter as a Unix timestamp, read in the time zone of the store view; null when empty or not a date
+     *
+     * @param string $field
      */
     public function getTimestamp(string $field): ?int
     {
@@ -49,6 +59,8 @@ class ScheduledBanner extends AbstractWidget
 
     /**
      * Whether the banner is waiting for its start (before), showing, or over (after). No dates: always showing.
+     *
+     * @param int|null $now
      */
     public function getScheduleState(?int $now = null): string
     {
@@ -70,6 +82,11 @@ class ScheduledBanner extends AbstractWidget
         return '';
     }
 
+    /**
+     * A date of the schedule in the time zone of the store view
+     *
+     * @param int $timestamp
+     */
     public function formatScheduleDate(int $timestamp): string
     {
         return $this->timezone->formatDateTime(
@@ -89,16 +106,22 @@ class ScheduledBanner extends AbstractWidget
         return $this->isRendered() ? parent::_toHtml() : '';
     }
 
+    /**
+     * Whether the banner is in its dates now
+     */
     protected function isRendered(): bool
     {
         return $this->getScheduleState() === self::SHOWING;
     }
 
+    /**
+     * The time zone of the store view
+     */
     protected function getTimezoneName(): string
     {
         return (string)$this->timezone->getConfigTimezone(
             ScopeInterface::SCOPE_STORE,
-            $this->_storeManager->getStore()->getId()
+            (string)$this->_storeManager->getStore()->getId()
         );
     }
 }

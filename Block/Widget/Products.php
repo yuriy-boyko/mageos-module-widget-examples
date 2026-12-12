@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace MageOS\WidgetExamples\Block\Widget;
 
-use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Catalog\Model\Product;
 use Magento\Framework\Pricing\Helper\Data as PriceHelper;
 use Magento\Framework\View\Element\Template\Context;
@@ -17,6 +16,16 @@ use MageOS\WidgetExamples\ViewModel\ProductAvailability;
  */
 class Products extends AbstractWidget
 {
+    /**
+     * Constructor
+     *
+     * @param Conditions $conditionsHelper
+     * @param Context $context
+     * @param ProductData $productData
+     * @param PriceHelper $priceHelper
+     * @param ProductAvailability $availability
+     * @param array<string,mixed> $data
+     */
     public function __construct(
         Conditions $conditionsHelper,
         Context $context,
@@ -65,7 +74,12 @@ class Products extends AbstractWidget
         return $items;
     }
 
-    public function getPrice(ProductInterface $product): string
+    /**
+     * The final price of the product, formatted in the currency of the store view
+     *
+     * @param Product $product
+     */
+    public function getPrice(Product $product): string
     {
         return (string)$this->priceHelper->currency((float)$product->getFinalPrice(), true, false);
     }

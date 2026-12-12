@@ -9,6 +9,9 @@ use PHPUnit\Framework\TestCase;
 
 class VideoSourceTest extends TestCase
 {
+    /**
+     * @var VideoSource
+     */
     private VideoSource $source;
 
     protected function setUp(): void
@@ -39,6 +42,13 @@ class VideoSourceTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider urls
+     * @param string $url
+     * @param string|null $provider
+     * @param string|null $id
+     * @return void
+     */
     #[DataProvider('urls')]
     public function testParse(string $url, ?string $provider, ?string $id): void
     {
@@ -58,10 +68,22 @@ class VideoSourceTest extends TestCase
         $youtube = $this->source->parse('https://youtu.be/dQw4w9WgXcQ');
         $vimeo = $this->source->parse('https://vimeo.com/76979871');
         $file = $this->source->parse('/media/a.mp4');
+        self::assertNotNull($youtube);
+        self::assertNotNull($vimeo);
+        self::assertNotNull($file);
 
-        self::assertSame('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0', $this->source->getEmbedUrl($youtube));
-        self::assertSame('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0', $this->source->getEmbedUrl($youtube, false));
-        self::assertSame('https://player.vimeo.com/video/76979871?autoplay=1&dnt=1', $this->source->getEmbedUrl($vimeo));
+        self::assertSame(
+            'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0',
+            $this->source->getEmbedUrl($youtube)
+        );
+        self::assertSame(
+            'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0',
+            $this->source->getEmbedUrl($youtube, false)
+        );
+        self::assertSame(
+            'https://player.vimeo.com/video/76979871?autoplay=1&dnt=1',
+            $this->source->getEmbedUrl($vimeo)
+        );
         self::assertSame('', $this->source->getEmbedUrl($file));
         self::assertSame('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', $this->source->getThumbnailUrl($youtube));
         self::assertSame('', $this->source->getThumbnailUrl($vimeo));

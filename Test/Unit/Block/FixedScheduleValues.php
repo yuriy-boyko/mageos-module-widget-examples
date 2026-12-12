@@ -8,7 +8,7 @@ namespace MageOS\WidgetExamples\Test\Unit\Block;
  */
 trait FixedScheduleValues
 {
-    /** @param array<string, string> $values */
+    /** @param array<string,string> $values */
     public function __construct(private readonly array $values) // phpcs:ignore
     {
     }

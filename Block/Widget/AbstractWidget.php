@@ -13,12 +13,17 @@ use MageOS\AdvancedWidget\Block\Widgets\AbstractColumns;
  */
 abstract class AbstractWidget extends AbstractColumns
 {
+    /**
+     * @var string|null see getElementId()
+     */
     private ?string $elementId = null;
 
     /**
      * The value of a select parameter, limited to the values the widget knows (a directive can be edited by hand).
      *
+     * @param string $field
      * @param list<string> $allowed
+     * @param string $default
      */
     public function getOption(string $field, array $allowed, string $default): string
     {
@@ -29,6 +34,9 @@ abstract class AbstractWidget extends AbstractColumns
 
     /**
      * A Yes/No parameter
+     *
+     * @param string $field
+     * @param bool $default
      */
     public function getFlag(string $field, bool $default = false): bool
     {
@@ -39,6 +47,11 @@ abstract class AbstractWidget extends AbstractColumns
 
     /**
      * A whole-number parameter within limits
+     *
+     * @param string $field
+     * @param int $min
+     * @param int $max
+     * @param int $default
      */
     public function getNumber(string $field, int $min, int $max, int $default): int
     {
@@ -52,6 +65,8 @@ abstract class AbstractWidget extends AbstractColumns
 
     /**
      * A colour of a colorpicker field, safe for a style attribute; '' when it isn't a plain CSS colour.
+     *
+     * @param string $color
      */
     public function getSafeColor(string $color): string
     {
@@ -64,6 +79,8 @@ abstract class AbstractWidget extends AbstractColumns
 
     /**
      * An id for this widget's elements (aria-controls, labels), unique on the page
+     *
+     * @param string $suffix
      */
     public function getElementId(string $suffix = ''): string
     {

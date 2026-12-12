@@ -31,14 +31,17 @@ if ($block->getFlag('show_seconds', true)) {
     <?php endif; ?>
     <div class="mwe-countdown__clock" role="timer" <?= $left === null ? 'hidden' : '' ?>>
         <?php foreach ($units as $unit => $label): ?>
+            <?php $value = $left === null ? '0' : sprintf($unit === 'days' ? '%d' : '%02d', $left[$unit]); ?>
             <span class="mwe-countdown__unit">
-                <span class="mwe-countdown__value" data-mwe-unit="<?= $escaper->escapeHtmlAttr($unit) ?>"><?= /* @noEscape */ $left === null ? '0' : sprintf($unit === 'days' ? '%d' : '%02d', $left[$unit]) ?></span>
+                <span class="mwe-countdown__value"
+                      data-mwe-unit="<?= $escaper->escapeHtmlAttr($unit) ?>"><?= /* @noEscape */ $value ?></span>
                 <span class="mwe-countdown__label"><?= $escaper->escapeHtml($label) ?></span>
             </span>
         <?php endforeach; ?>
     </div>
     <?php if ($endedText !== ''): ?>
-        <p class="mwe-countdown__ended" data-mwe-ended <?= $left === null ? '' : 'hidden' ?>><?= $escaper->escapeHtml($endedText) ?></p>
+        <p class="mwe-countdown__ended" data-mwe-ended
+           <?= $left === null ? '' : 'hidden' ?>><?= $escaper->escapeHtml($endedText) ?></p>
     <?php endif; ?>
     <?php if ($left !== null): ?>
         <p class="mwe-countdown__end">

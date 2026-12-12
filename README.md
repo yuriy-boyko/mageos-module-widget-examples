@@ -57,6 +57,18 @@ Tailwind, RequireJS or jQuery, and no theme build step.
 
 ---
 
+## ✅ Compatibility
+
+| | |
+|---|---|
+| Magento Open Source | 2.4.7 to 2.4.9, and the Mage-OS releases based on them |
+| PHP | 8.2 to 8.5 |
+| Themes | Hyvä and Luma; headless (GraphQL) storefronts are not tested |
+| Requires | `mage-os/module-advanced-widget` 2.0 and `mage-os/module-page-builder-widget` 2.0 |
+
+Developed and tested on Magento Open Source 2.4.9 with PHP 8.5, with Hyvä and Luma; the other versions are checked by
+CI (compile, coding standard, PHPStan, unit tests).
+
 ## 🧩 The widgets
 
 Editors find them in Page Builder's **CMS Widget** element and in the editor's "Insert Widget" dialog, under
@@ -220,6 +232,19 @@ Magento's media gallery modules (`Magento_MediaGallery*`, `Magento_MediaContent*
 enabled: the demo command registers its images there. Disabling them is supported but not recommended: the demo
 page is then created and removed as usual, only without media gallery entries for its images.
 
+## 🛠 Troubleshooting
+
+- **The widgets are not in the widget list** (Insert Widget, Page Builder's CMS Widget): check that the module and
+  both required modules are enabled (`bin/magento module:status`), then run `bin/magento cache:flush`.
+- **A widget has no styles or its slider doesn't move**: the page uses a cached layout or old static files. Run
+  `bin/magento cache:flush`; in production mode also `bin/magento setup:static-content:deploy`.
+- **The YouTube or Vimeo player stays blank** after pressing play: the module allows the players in the store's
+  Content Security Policy (`etc/csp_whitelist.xml`). A video file on another host (a CDN) needs that host in
+  `media-src` of your own whitelist. Browser privacy extensions can block the players too.
+- **"No such media asset" errors when the demo page is saved**: the media gallery modules are disabled; see
+  Installation.
+- **A countdown or a scheduled banner doesn't change on a cached page**: see Limitations.
+
 ## 🧪 Tests
 
 Unit tests are in `Test/Unit` (video URL parsing, the parameter helpers, the demo page content and images). Run them
@@ -229,9 +254,16 @@ with Magento's unit test configuration:
 vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist vendor/mage-os/module-widget-examples/Test/Unit
 ```
 
+On their own: `composer install` in the module folder, then `vendor/bin/phpunit` (and `vendor/bin/phpstan`,
+`vendor/bin/phpcs` for the checks CI runs).
+
 ## 🤝 Changelog
 
 Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
+
+## 🔐 Security
+
+Please report vulnerabilities as described in [SECURITY](SECURITY.md), not in a public issue.
 
 ## 👤 Author
 

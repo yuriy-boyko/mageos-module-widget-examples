@@ -6,9 +6,17 @@ All notable changes to this module are documented in this file. The format is ba
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-05
+## [0.1.1] - 2026-12-12
 
 ### Added
+- CI (`.github/workflows/check-extension.yaml`): the check-extension workflow of `graycoreio/github-actions-magento2`
+  (compile, coding standard, unit and integration tests, PHPStan) on the supported Magento and Mage-OS versions and on
+  the lowest allowed one (Magento 2.4.7, PHP 8.2), plus `composer audit`; Dependabot for Composer and the actions.
+- `SECURITY.md` (reports to security@mage-os.org), `phpstan.neon` (level 8), `phpcs.xml.dist`, `phpunit.xml.dist`
+  and `require-dev`, so the checks of CI also run in the module folder.
+- `etc/csp_whitelist.xml`: the YouTube and Vimeo players and YouTube's still images, for stores with a strict
+  Content Security Policy.
+- README: compatibility, troubleshooting and security sections.
 - Four widgets that each show one more stage preview option of page-builder-widget, with their use case:
   **Tabs** (`css`: the stage shows every tab, as the preview can't be clicked), **Announcement Bar** (`arguments`:
   a bar fixed at the bottom of the screen is shown in the content in the stage, where a fixed bar would have no
@@ -22,6 +30,13 @@ All notable changes to this module are documented in this file. The format is ba
   not in this website).
 
 ### Changed
+- Requires Magento 2.4.7 or later (`magento/framework` `^103.0.7` and the matching modules) and PHP 8.2 or later
+  (before: any version, PHP 8.1).
+- `Console\Command\DemoPageCommand` finds the page through `Magento\Cms\Api\GetPageByIdentifierInterface` (a new
+  constructor argument) instead of loading the model.
+- `Block\Widget\Products::getPrice()` takes a `Magento\Catalog\Model\Product` (the items are always models).
+- The code passes PHPStan level 8 and the Magento coding standard: docblocks, line length, no empty `catch`.
+- `.gitattributes`: `docs/` and `.github/` are left out of the package.
 - Requires `mage-os/module-advanced-widget` `^2.0` and `mage-os/module-page-builder-widget` `^2.0` (any version
   before).
 - The stage preview options (video preview template, countdown script) are declared in the hidden

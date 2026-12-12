@@ -12,9 +12,28 @@ use MageOS\WidgetExamples\Model\VideoSource;
  */
 class Video extends AbstractWidget
 {
-    /** @var array{provider: string, id: string, url: string}|false|null */
-    private array|false|null $video = null;
+    /**
+     * The parsed video; null when the URL is not supported
+     *
+     * @var array{provider:string,id:string,url:string}|null
+     */
+    private ?array $video = null;
 
+    /**
+     * Whether the URL was read (see getVideo())
+     *
+     * @var bool
+     */
+    private bool $videoRead = false;
+
+    /**
+     * Constructor
+     *
+     * @param Conditions $conditionsHelper
+     * @param Context $context
+     * @param VideoSource $videoSource
+     * @param array<string,mixed> $data
+     */
     public function __construct(
         Conditions $conditionsHelper,
         Context $context,
@@ -25,27 +44,36 @@ class Video extends AbstractWidget
     }
 
     /**
+     * The video of the widget, as VideoSource::parse() reads it; null when the URL is not supported
+     *
      * @return array{provider: string, id: string, url: string}|null
      */
     public function getVideo(): ?array
     {
-        if ($this->video === null) {
+        if (!$this->videoRead) {
+            $this->videoRead = true;
             $url = trim($this->getText('video_url'));
             if ($url !== '' && str_starts_with($url, '/')) {
                 // a file in the media folder or the store: a full URL of this store
                 $url = $this->getPreparedUrl($url);
             }
-            $this->video = $this->videoSource->parse($url) ?? false;
+            $this->video = $this->videoSource->parse($url);
         }
 
-        return $this->video ?: null;
+        return $this->video;
     }
 
+    /**
+     * The provider of the video (youtube, vimeo or file); empty without a video
+     */
     public function getProvider(): string
     {
         return $this->getVideo()['provider'] ?? '';
     }
 
+    /**
+     * The player URL for the iframe; empty for a video file
+     */
     public function getEmbedUrl(): string
     {
         $video = $this->getVideo();
@@ -72,9 +100,16 @@ class Video extends AbstractWidget
      */
     public function getAspectRatio(): string
     {
-        return str_replace(':', ' / ', $this->getOption('aspect_ratio', ['16:9', '4:3', '1:1', '9:16', '21:9'], '16:9'));
+        return str_replace(':', ' / ', $this->getOption(
+            'aspect_ratio',
+            ['16:9', '4:3', '1:1', '9:16', '21:9'],
+            '16:9'
+        ));
     }
 
+    /**
+     * The name of the provider, for the play button label
+     */
     public function getProviderLabel(): string
     {
         return match ($this->getProvider()) {

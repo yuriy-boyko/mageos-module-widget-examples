@@ -24,11 +24,20 @@ class ProductAvailabilityTest extends TestCase
             'shown' => [Status::STATUS_ENABLED, Visibility::VISIBILITY_BOTH, [1, 2], ''],
             'catalog only' => [Status::STATUS_ENABLED, Visibility::VISIBILITY_IN_CATALOG, [1], ''],
             'disabled' => [Status::STATUS_DISABLED, Visibility::VISIBILITY_BOTH, [1], 'Disabled'],
-            'search only' => [Status::STATUS_ENABLED, Visibility::VISIBILITY_IN_SEARCH, [1], 'Not visible in the catalog'],
+            'search only' => [Status::STATUS_ENABLED, Visibility::VISIBILITY_IN_SEARCH, [1],
+                'Not visible in the catalog'],
             'other website' => [Status::STATUS_ENABLED, Visibility::VISIBILITY_BOTH, [2], 'Not in this website'],
         ];
     }
 
+    /**
+     * @dataProvider products
+     * @param int $status
+     * @param int $visibility
+     * @param list<int> $websites
+     * @param string $expected
+     * @return void
+     */
     #[DataProvider('products')]
     public function testHiddenReason(int $status, int $visibility, array $websites, string $expected): void
     {

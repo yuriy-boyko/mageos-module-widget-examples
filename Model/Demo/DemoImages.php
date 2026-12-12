@@ -13,6 +13,13 @@ class DemoImages
 {
     public const IMAGE_DIR = 'wysiwyg/mageos_widget_examples';
 
+    /**
+     * Constructor
+     *
+     * @param Filesystem $filesystem
+     * @param ImageGenerator $imageGenerator
+     * @param DemoImageAssets $assets
+     */
     public function __construct(
         private readonly Filesystem $filesystem,
         private readonly ImageGenerator $imageGenerator,
@@ -21,6 +28,8 @@ class DemoImages
     }
 
     /**
+     * Writes the demo images and registers them in the media gallery
+     *
      * Writes the images (again), registers them in the media gallery and returns their paths as the media gallery
      * inserts them (/media/...)
      *
@@ -42,14 +51,17 @@ class DemoImages
         return $images;
     }
 
+    /**
+     * Deletes the demo images and their media gallery entries
+     */
     public function remove(): void
     {
         $media = $this->filesystem->getDirectoryWrite(DirectoryList::MEDIA);
         if ($media->isDirectory(self::IMAGE_DIR)) {
-            $this->assets->remove(array_map(
-                static fn (string $file): string => self::IMAGE_DIR . '/' . basename($file),
+            $this->assets->remove(array_values(array_map(
+                static fn (string $file): string => self::IMAGE_DIR . (string)strrchr('/' . $file, '/'),
                 $media->read(self::IMAGE_DIR)
-            ));
+            )));
             $media->delete(self::IMAGE_DIR);
         }
     }

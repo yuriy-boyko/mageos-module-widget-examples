@@ -14,7 +14,10 @@ class DemoImageAssetsTest extends TestCase
 {
     public function testSizeOfTheGeneratedImages(): void
     {
-        $assets = new DemoImageAssets($this->createStub(ModuleManager::class), $this->createStub(ObjectManagerInterface::class));
+        $assets = new DemoImageAssets(
+            $this->createStub(ModuleManager::class),
+            $this->createStub(ObjectManagerInterface::class)
+        );
 
         foreach ((new ImageGenerator())->all() as $key => $svg) {
             [$width, $height] = $assets->getSize($svg);

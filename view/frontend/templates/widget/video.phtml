@@ -40,9 +40,13 @@ $ratio = $block->getAspectRatio();
                 <span class="mwe-video__title"><?= $escaper->escapeHtml($title) ?></span>
             <?php endif; ?>
             <span class="mwe-video__play">
-                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+                    <path d="M8 5v14l11-7z" fill="currentColor"/>
+                </svg>
                 <span class="mwe-visually-hidden">
-                    <?= $escaper->escapeHtml(__('Play video: %1 (%2)', $title !== '' ? $title : __('video'), $block->getProviderLabel())) ?>
+                    <?= $escaper->escapeHtml(
+                        __('Play video: %1 (%2)', $title !== '' ? $title : __('video'), $block->getProviderLabel())
+                    ) ?>
                 </span>
             </span>
         </a>

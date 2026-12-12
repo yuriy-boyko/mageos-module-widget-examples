@@ -15,11 +15,19 @@ use Magento\Store\Model\StoreManagerInterface;
  */
 class ProductAvailability implements ArgumentInterface
 {
+    /**
+     * Constructor
+     *
+     * @param StoreManagerInterface $storeManager
+     */
     public function __construct(private readonly StoreManagerInterface $storeManager)
     {
     }
 
     /**
+     * Why the storefront does not show the product in this store view
+     *
+     * @param Product $product
      * @return string '' when the storefront shows the product, otherwise the reason (translated)
      */
     public function getHiddenReason(Product $product): string
@@ -28,7 +36,11 @@ class ProductAvailability implements ArgumentInterface
         if ((int)$product->getStatus() !== Status::STATUS_ENABLED) {
             return (string)__('Disabled');
         }
-        if (!in_array((int)$product->getVisibility(), [Visibility::VISIBILITY_IN_CATALOG, Visibility::VISIBILITY_BOTH], true)) {
+        if (!in_array(
+            (int)$product->getVisibility(),
+            [Visibility::VISIBILITY_IN_CATALOG, Visibility::VISIBILITY_BOTH],
+            true
+        )) {
             return (string)__('Not visible in the catalog');
         }
         if (!in_array($websiteId, array_map('intval', $product->getWebsiteIds()), true)) {

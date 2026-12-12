@@ -30,10 +30,13 @@ $columns = (int)$block->getOption('columns', ['2', '3', '4', '5'], '4');
             <li class="mwe-product<?= $reason !== '' ? ' mwe-product--hidden' : '' ?>">
                 <span class="mwe-product__link">
                     <span class="mwe-product__media">
-                        <img class="mwe-product__image" src="<?= $escaper->escapeUrl((string)$product->getData('mageos_small_image')) ?>" alt="">
+                        <img class="mwe-product__image"
+                             src="<?= $escaper->escapeUrl((string)$product->getData('mageos_small_image')) ?>" alt="">
                         <?php if ($item['badge'] !== ''): ?>
                             <span class="mwe-product__badge"
-                                  <?php if ($item['badge_color'] !== ''): ?>style="background: <?= $escaper->escapeHtmlAttr($item['badge_color']) ?>"<?php endif; ?>>
+                                <?php if ($item['badge_color'] !== ''): ?>
+                                    style="background: <?= $escaper->escapeHtmlAttr($item['badge_color']) ?>"
+                                <?php endif; ?>>
                                 <?= $escaper->escapeHtml($item['badge']) ?>
                             </span>
                         <?php endif; ?>

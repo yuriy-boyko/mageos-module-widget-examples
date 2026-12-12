@@ -18,7 +18,8 @@ $trackId = $block->getElementId('track');
 $perView = (int)$block->getOption('per_view', ['1', '2', '3', '4'], '1');
 $perViewMobile = (int)$block->getOption('per_view_mobile', ['1', '2'], '1');
 $gap = (int)$block->getOption('gap', ['0', '8', '16', '24'], '0');
-$ratio = str_replace(':', ' / ', $block->getOption('aspect_ratio', ['16:9', '21:9', '3:1', '4:3', '1:1', '3:4'], '16:9'));
+$ratios = ['16:9', '21:9', '3:1', '4:3', '1:1', '3:4'];
+$ratio = str_replace(':', ' / ', $block->getOption('aspect_ratio', $ratios, '16:9'));
 $autoplay = $block->getFlag('autoplay') ? 1000 * (int)$block->getOption('interval', ['3', '5', '8', '12'], '5') : 0;
 $style = sprintf(
     '--mwe-ratio: %s; --mwe-per-view: %d; --mwe-per-view-mobile: %d; --mwe-gap: %dpx',
@@ -42,7 +43,9 @@ $style = sprintf(
             $text = $block->getRowText($slide, 'text');
             $buttonLabel = trim((string)($slide['button_label'] ?? ''));
             $link = $block->getPreparedUrl($slide['link'] ?? '');
-            $position = in_array($slide['position'] ?? '', ['left', 'center', 'right'], true) ? $slide['position'] : 'left';
+            $position = in_array($slide['position'] ?? '', ['left', 'center', 'right'], true)
+                ? $slide['position']
+                : 'left';
             $textColor = $block->getSafeColor((string)($slide['text_color'] ?? ''));
             $overlayColor = $block->getSafeColor((string)($slide['overlay_color'] ?? ''));
             $hasCaption = $heading !== '' || $text !== '' || ($buttonLabel !== '' && $link !== '');
@@ -51,8 +54,12 @@ $style = sprintf(
             <li class="mwe-slider__slide mwe-slide mwe-slide--<?= $escaper->escapeHtmlAttr($position) ?>"
                 aria-roledescription="<?= $escaper->escapeHtmlAttr(__('slide')) ?>"
                 aria-label="<?= $escaper->escapeHtmlAttr(__('%1 of %2', $index + 1, $count)) ?>"
-                <?php if ($textColor !== ''): ?>style="--mwe-slide-color: <?= $escaper->escapeHtmlAttr($textColor) ?>"<?php endif; ?>>
-                <?php if ($slideLink !== ''): ?><a class="mwe-slide__link" href="<?= $escaper->escapeUrl($slideLink) ?>"><?php endif; ?>
+                <?php if ($textColor !== ''): ?>
+                    style="--mwe-slide-color: <?= $escaper->escapeHtmlAttr($textColor) ?>"
+                <?php endif; ?>>
+                <?php if ($slideLink !== ''): ?>
+                    <a class="mwe-slide__link" href="<?= $escaper->escapeUrl($slideLink) ?>">
+                <?php endif; ?>
                 <picture class="mwe-slide__media">
                     <?php if ($imageMobile !== ''): ?>
                         <source media="(max-width: 767px)" srcset="<?= $escaper->escapeUrl($imageMobile) ?>">
@@ -63,7 +70,8 @@ $style = sprintf(
                 </picture>
                 <?php if ($hasCaption): ?>
                     <?php if ($overlayColor !== ''): ?>
-                        <span class="mwe-slide__overlay" style="background: <?= $escaper->escapeHtmlAttr($overlayColor) ?>"></span>
+                        <span class="mwe-slide__overlay"
+                              style="background: <?= $escaper->escapeHtmlAttr($overlayColor) ?>"></span>
                     <?php endif; ?>
                     <div class="mwe-slide__caption">
                         <?php if ($heading !== ''): ?>
@@ -73,7 +81,8 @@ $style = sprintf(
                             <p class="mwe-slide__text"><?= /* @noEscape */ $text ?></p>
                         <?php endif; ?>
                         <?php if ($buttonLabel !== '' && $link !== ''): ?>
-                            <a class="mwe-button" href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($buttonLabel) ?></a>
+                            <a class="mwe-button"
+                               href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($buttonLabel) ?></a>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>

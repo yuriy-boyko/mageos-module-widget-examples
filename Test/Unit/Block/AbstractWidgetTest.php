@@ -27,6 +27,12 @@ class AbstractWidgetTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider colors
+     * @param string $color
+     * @param string $expected
+     * @return void
+     */
     #[DataProvider('colors')]
     public function testGetSafeColor(string $color, string $expected): void
     {
@@ -71,12 +77,12 @@ class AbstractWidgetTest extends TestCase
     /**
      * A widget block whose parameters are the given values (no Magento context needed)
      *
-     * @param array<string, string> $values
+     * @param array<string,string> $values
      */
     private function createBlock(array $values): Banner
     {
         return new class ($values) extends Banner {
-            /** @param array<string, string> $values */
+            /** @param array<string,string> $values */
             public function __construct(private readonly array $values) // phpcs:ignore
             {
             }

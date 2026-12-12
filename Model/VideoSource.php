@@ -13,6 +13,9 @@ class VideoSource
     public const FILE = 'file';
 
     /**
+     * Reads a YouTube or Vimeo link or the URL of a video file
+     *
+     * @param string $url
      * @return array{provider: string, id: string, url: string}|null null when the URL isn't a supported video
      */
     public function parse(string $url): ?array
@@ -27,12 +30,16 @@ class VideoSource
         if (!preg_match('#^https?://#i', $url) && !str_starts_with($url, '/')) {
             return null;
         }
+        // phpcs:disable Magento2.Functions.DiscouragedFunction -- only reads the parts of the URL, nothing is fetched
         $host = strtolower((string)parse_url($url, PHP_URL_HOST));
         $path = (string)parse_url($url, PHP_URL_PATH);
+        $queryString = (string)parse_url($url, PHP_URL_QUERY);
+        // phpcs:enable Magento2.Functions.DiscouragedFunction
         $host = preg_replace('/^(www\.|m\.)/', '', $host);
 
         if (in_array($host, ['youtube.com', 'youtube-nocookie.com', 'music.youtube.com'], true)) {
-            parse_str((string)parse_url($url, PHP_URL_QUERY), $query);
+            // phpcs:ignore Magento2.Functions.DiscouragedFunction -- reads the query string of the URL into an array
+            parse_str($queryString, $query);
             $id = is_string($query['v'] ?? null) ? $query['v'] : '';
             if ($id === '' && preg_match('#^/(?:embed|shorts|live|v)/([^/?]+)#', $path, $matches)) {
                 $id = $matches[1];
@@ -56,7 +63,11 @@ class VideoSource
     }
 
     /**
-     * The player URL for an iframe; '' for a video file
+     * The player URL for an iframe of a video read by parse(); '' for a video file
+     *
+     * @param array{provider:string,id:string} $video
+     * @param bool $privacyMode
+     * @return string
      */
     public function getEmbedUrl(array $video, bool $privacyMode = true): string
     {
@@ -71,6 +82,9 @@ class VideoSource
 
     /**
      * A still image of the provider when the editor set no poster ('' when the provider has none without an API call)
+     *
+     * @param array{provider:string,id:string} $video
+     * @return string
      */
     public function getThumbnailUrl(array $video): string
     {
@@ -80,6 +94,9 @@ class VideoSource
     }
 
     /**
+     * A YouTube video, when the id is valid
+     *
+     * @param string $id
      * @return array{provider: string, id: string, url: string}|null
      */
     private function youtube(string $id): ?array

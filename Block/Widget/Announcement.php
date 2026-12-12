@@ -12,6 +12,9 @@ class Announcement extends AbstractWidget
 {
     public const POSITIONS = ['inline', 'fixed'];
 
+    /**
+     * Whether the bar is fixed to the top or bottom of the screen
+     */
     public function isFixed(): bool
     {
         return $this->getOption('position', self::POSITIONS, 'inline') === 'fixed';

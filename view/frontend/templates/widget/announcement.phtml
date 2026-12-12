@@ -27,7 +27,8 @@ $toggleId = $block->getElementId('close');
         <p class="mwe-announcement__text">
             <?= $escaper->escapeHtml($text) ?>
             <?php if ($link !== '' && $linkLabel !== ''): ?>
-                <a class="mwe-announcement__link" href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($linkLabel) ?></a>
+                <a class="mwe-announcement__link"
+                   href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($linkLabel) ?></a>
             <?php endif; ?>
         </p>
         <?php if ($fixed): ?>

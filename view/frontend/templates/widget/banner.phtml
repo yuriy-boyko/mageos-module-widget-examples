@@ -39,7 +39,8 @@ $classes = [
                 <p class="mwe-banner__text"><?= /* @noEscape */ $text ?></p>
             <?php endif; ?>
             <?php if ($buttonLabel !== '' && $link !== ''): ?>
-                <a class="mwe-button" href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($buttonLabel) ?></a>
+                <a class="mwe-button"
+                   href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($buttonLabel) ?></a>
             <?php endif; ?>
         </div>
     <?php endif; ?>

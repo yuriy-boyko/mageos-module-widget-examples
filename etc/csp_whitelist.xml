@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Hosts of the video widget: the YouTube and Vimeo players (loaded when the visitor presses play) and YouTube's
+     still image of a video without a poster -->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="frame-src">
+            <values>
+                <value id="mageos-widget-examples-youtube" type="host">https://www.youtube.com</value>
+                <value id="mageos-widget-examples-youtube-nocookie" type="host">https://www.youtube-nocookie.com</value>
+                <value id="mageos-widget-examples-vimeo" type="host">https://player.vimeo.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="mageos-widget-examples-ytimg" type="host">https://i.ytimg.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

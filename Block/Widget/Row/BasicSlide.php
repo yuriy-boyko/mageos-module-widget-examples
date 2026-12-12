@@ -28,7 +28,8 @@ class BasicSlide extends Rows
             'label' => 'Link',
             'type' => 'text',
             'preview' => false,
-            'description' => 'Optional. A full URL (<code>https://...</code>) or a path of the store (<code>sale.html</code>).',
+            'description' => 'Optional. A full URL (<code>https://...</code>) or a path of the store '
+                . '(<code>sale.html</code>).',
         ],
     ];
 }
