@@ -10,8 +10,9 @@ All notable changes to this module are documented in this file. The format is ba
 
 ### Added
 - CI (`.github/workflows/check-extension.yaml`): the check-extension workflow of `graycoreio/github-actions-magento2`
-  (compile, coding standard, unit and integration tests, PHPStan) on the supported Magento and Mage-OS versions and on
-  the lowest allowed one (Magento 2.4.7, PHP 8.2), plus `composer audit`; Dependabot for Composer and the actions.
+  (compile, coding standard, unit tests, PHPStan) on the supported Magento and Mage-OS versions and on the lowest
+  allowed one (Magento 2.4.7-p10, the latest patch of 2.4.7, with PHP 8.2), plus `composer audit`; Dependabot for
+  Composer and the actions.
 - `SECURITY.md` (reports to security@mage-os.org), `phpstan.neon` (level 8), `phpcs.xml.dist`, `phpunit.xml.dist`
   and `require-dev`, so the checks of CI also run in the module folder.
 - `etc/csp_whitelist.xml`: the YouTube and Vimeo players and YouTube's still images, for stores with a strict
