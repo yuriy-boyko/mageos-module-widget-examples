@@ -81,6 +81,7 @@ Editors find them in Page Builder's **CMS Widget** element and in the editor's "
 | **Advanced Slider** | Slides with a caption and a button, 1–4 per view (1–2 on phones), gap, autoplay, loop; on phones each slide becomes a card (image on top, caption below) | Repeatable rows with `image`, `textarea`, `select` and `colorpicker` fields, responsive layout from parameters |
 | **Video** | YouTube, Vimeo or a video file; the YouTube/Vimeo player loads only when the visitor presses play | Parsing an editor's URL, privacy-friendly embeds, a preview template (**`templates`** preview option: the stage shows a poster, never a player) |
 | **Cards** | A grid of cards with an image, a title, rich text and a link | Repeatable rows with a `wysiwyg` field (`getRowHtml()` sanitizes it) |
+| **Filterable Grid** | Items the visitor filters by two filters, e.g. colour and size | Rows linked to other rows (the `rows` field type and `getLinkedRows()`), a small filter script |
 | **FAQ** | Questions that open and close, one at a time if wanted | A `Wysiwyg` parameter, `wysiwyg` row fields, native `<details>` (no JavaScript at all) |
 | **Products** | Products picked one by one, with an optional coloured badge | The `product` row field and `ViewModel\ProductData`; store view prices, skipping disabled or invisible products |
 | **Countdown** | Days, hours, minutes and seconds until a date | Dates in the store view's time zone, the **`js`** preview option (the countdown runs in the stage too) |
@@ -91,8 +92,9 @@ Editors find them in Page Builder's **CMS Widget** element and in the editor's "
 
 ## 🖥 Demo page
 
-One command creates a CMS page with every widget in its main variants (23 widgets: banner positions and colours,
-both sliders with different layouts, YouTube and Vimeo, boxed and plain cards, both FAQ modes, products, running and
+One command creates a CMS page with every widget in its main variants (24 widgets: banner positions and colours,
+both sliders with different layouts, YouTube and Vimeo, boxed and plain cards, a filterable
+grid, both FAQ modes, products, running and
 finished countdowns, and the preview option widgets: tabs, an inline and a fixed announcement bar, a current and a
 future scheduled banner, a product showcase), each group with a heading and a note on what to look at:
 
@@ -158,7 +160,7 @@ etc/widget.xml                     the widgets, their parameters and preview opt
 view/frontend/templates/widget/    one template per widget, plus slider-controls.phtml and the preview templates
                                    video-preview.phtml and product-showcase-preview.phtml
 view/frontend/web/css/widgets.css  all styles (mwe- class names); tabs-preview.css: stage only (css preview option)
-view/frontend/web/js/              slider.js, video.js, countdown.js
+view/frontend/web/js/              slider.js, video.js, countdown.js, filter-grid.js
 view/frontend/layout/default.xml   adds the styles and scripts to every page
 Test/Unit/                         unit tests
 ```
@@ -247,7 +249,7 @@ page is then created and removed as usual, only without media gallery entries fo
 
 ## 🧪 Tests
 
-Unit tests are in `Test/Unit` (video URL parsing, the parameter helpers, the demo page content and images). Run them
+Unit tests are in `Test/Unit` (video URL parsing, the parameter helpers, the filterable grid, the demo page content and images). Run them
 with Magento's unit test configuration:
 
 ```

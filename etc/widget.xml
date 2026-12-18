@@ -493,6 +493,57 @@
             </parameter>
         </parameters>
     </widget>
+    <widget id="mageos_example_filter_grid" class="MageOS\WidgetExamples\Block\Widget\FilterGrid"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Filterable Grid</label>
+        <description translate="true">Items the visitor can filter by two filters, e.g. colour and size.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/filter-grid.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="filter1_label" xsi:type="text" required="false" visible="true" sort_order="20">
+                <label translate="true">First filter: name</label>
+            </parameter>
+            <parameter name="repeatable_filter1" xsi:type="block" required="false" visible="true" sort_order="30">
+                <label translate="true">First filter: values</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\FilterValue"/>
+            </parameter>
+            <parameter name="filter2_label" xsi:type="text" required="false" visible="true" sort_order="40">
+                <label translate="true">Second filter: name</label>
+            </parameter>
+            <parameter name="repeatable_filter2" xsi:type="block" required="false" visible="true" sort_order="50">
+                <label translate="true">Second filter: values</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\FilterValue"/>
+            </parameter>
+            <parameter name="repeatable_items" xsi:type="block" required="false" visible="true" sort_order="60">
+                <label translate="true">Items</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\FilterItem"/>
+            </parameter>
+            <parameter name="columns" xsi:type="select" required="true" visible="true" sort_order="70">
+                <label translate="true">Columns (desktop)</label>
+                <description translate="true">Phones show one card per row, tablets two.</description>
+                <options>
+                    <option name="2" value="2">
+                        <label translate="true">2</label>
+                    </option>
+                    <option name="3" value="3" selected="true">
+                        <label translate="true">3</label>
+                    </option>
+                    <option name="4" value="4">
+                        <label translate="true">4</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
     <widget id="mageos_example_faq" class="MageOS\WidgetExamples\Block\Widget\Faq"
             placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
         <label translate="true">Example: FAQ</label>

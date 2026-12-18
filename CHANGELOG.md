@@ -6,6 +6,10 @@ All notable changes to this module are documented in this file. The format is ba
 
 ## [Unreleased]
 
+### Added
+- **Filterable Grid** widget: items linked to the values of two filters with the `rows` field type of advanced-widget,
+  filtered in the browser. Also on the demo page.
+
 ## [0.1.1] - 2026-12-12
 
 ### Added

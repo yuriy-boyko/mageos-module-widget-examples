@@ -10,5 +10,6 @@
         <script src="MageOS_WidgetExamples::js/slider.js" defer="defer"/>
         <script src="MageOS_WidgetExamples::js/video.js" defer="defer"/>
         <script src="MageOS_WidgetExamples::js/countdown.js" defer="defer"/>
+        <script src="MageOS_WidgetExamples::js/filter-grid.js" defer="defer"/>
     </head>
 </page>

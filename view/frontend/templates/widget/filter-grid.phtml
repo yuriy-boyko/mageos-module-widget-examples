@@ -1,0 +1,80 @@
+<?php
+/**
+ * Example: Filterable Grid. Rows linked to other rows (the "rows" field type): each item has the ids of its filter
+ * values in data-values, and js/filter-grid.js shows the items of the chosen ones. Without JavaScript every item is
+ * shown and the filters stay hidden.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\FilterGrid $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$items = array_values(array_filter(
+    $block->getRepeatableField('repeatable_items'),
+    static fn (array $item): bool => trim((string)($item['title'] ?? '')) !== ''
+));
+if (!$items) {
+    return;
+}
+$heading = $block->getText('heading');
+$columns = (int)$block->getOption('columns', ['2', '3', '4'], '3');
+$filters = $block->getFilters();
+?>
+<section class="mwe-cards mwe-cards--boxed mwe-filter-grid" style="--mwe-columns: <?= (int)$columns ?>"
+         data-mwe-filter-grid>
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <?php if ($filters): ?>
+        <div class="mwe-filter-grid__filters" data-mwe-filters hidden>
+            <?php foreach ($filters as $filter): ?>
+                <?php $labelId = $block->getElementId($filter['key']); ?>
+                <div class="mwe-filter-grid__filter" role="group" data-mwe-filter
+                    <?php if ($filter['label'] !== ''): ?>
+                     aria-labelledby="<?= $escaper->escapeHtmlAttr($labelId) ?>"
+                    <?php endif; ?>>
+                    <?php if ($filter['label'] !== ''): ?>
+                        <span class="mwe-filter-grid__label" id="<?= $escaper->escapeHtmlAttr($labelId) ?>"
+                        ><?= $escaper->escapeHtml($filter['label']) ?></span>
+                    <?php endif; ?>
+                    <?php foreach ($filter['values'] as $value): ?>
+                        <button type="button" class="mwe-filter-grid__value" aria-pressed="false"
+                                data-mwe-value="<?= $escaper->escapeHtmlAttr($value['id']) ?>"
+                        ><?= $escaper->escapeHtml($value['title']) ?></button>
+                    <?php endforeach; ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+    <ul class="mwe-cards__grid">
+        <?php foreach ($items as $item): ?>
+            <?php
+            $image = $block->getImageUrlByPath((string)($item['image'] ?? ''));
+            $link = $block->getPreparedUrl($item['link'] ?? '');
+            $values = $block->getItemValues($item);
+            $ids = implode(' ', array_column($values, 'id'));
+            ?>
+            <li class="mwe-card" data-mwe-item data-values="<?= $escaper->escapeHtmlAttr($ids) ?>">
+                <?php if ($image !== ''): ?>
+                    <div class="mwe-card__media">
+                        <img class="mwe-card__image" src="<?= $escaper->escapeUrl($image) ?>" alt="" loading="lazy">
+                    </div>
+                <?php endif; ?>
+                <div class="mwe-card__body">
+                    <h3 class="mwe-card__title">
+                        <?php if ($link !== ''): ?>
+                            <a href="<?= $escaper->escapeUrl($link) ?>"
+                            ><?= $escaper->escapeHtml((string)$item['title']) ?></a>
+                        <?php else: ?>
+                            <?= $escaper->escapeHtml((string)$item['title']) ?>
+                        <?php endif; ?>
+                    </h3>
+                    <?php if ($values): ?>
+                        <p class="mwe-filter-grid__values"
+                        ><?= $escaper->escapeHtml(implode(', ', array_column($values, 'title'))) ?></p>
+                    <?php endif; ?>
+                </div>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <p class="mwe-filter-grid__empty" role="status" data-mwe-empty data-text="<?=
+        $escaper->escapeHtmlAttr(__('No items match the chosen filters.')) ?>"></p>
+</section>

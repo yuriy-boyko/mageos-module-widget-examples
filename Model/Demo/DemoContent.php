@@ -167,6 +167,31 @@ class DemoContent
                 ]],
             ]];
 
+        $sections[] = ['title' => 'Filterable Grid',
+            'note' => 'Choose colours and sizes: an item is shown when it has a chosen value of every filter in use. '
+            . 'The items are linked to the filter values in the widget form ("Select First filter").',
+            'widgets' => [[self::NS . 'FilterGrid', [
+                'template' => self::TEMPLATE . 'filter-grid.phtml', 'heading' => 'Find your style',
+                'filter1_label' => 'Colour', 'repeatable_filter1' => [
+                    ['_id' => 'r00000000c1', 'title' => 'Red'], ['_id' => 'r00000000c2', 'title' => 'Blue'],
+                    ['_id' => 'r00000000c3', 'title' => 'Green'],
+                ],
+                'filter2_label' => 'Size', 'repeatable_filter2' => [
+                    ['_id' => 'r00000000d1', 'title' => 'Small'], ['_id' => 'r00000000d2', 'title' => 'Large'],
+                ],
+                'repeatable_items' => [
+                    ['_id' => 'r00000000e1', 'image' => $image('slide1'), 'title' => 'Dusk', 'link' => '/',
+                        'filter1' => 'r00000000c1,r00000000c2', 'filter2' => 'r00000000d1'],
+                    ['_id' => 'r00000000e2', 'image' => $image('slide2'), 'title' => 'Ocean', 'link' => '',
+                        'filter1' => 'r00000000c2', 'filter2' => 'r00000000d1,r00000000d2'],
+                    ['_id' => 'r00000000e3', 'image' => $image('slide3'), 'title' => 'Dunes', 'link' => '',
+                        'filter1' => 'r00000000c1', 'filter2' => 'r00000000d2'],
+                    ['_id' => 'r00000000e4', 'image' => $image('slide4'), 'title' => 'Aurora', 'link' => '',
+                        'filter1' => 'r00000000c3', 'filter2' => 'r00000000d2'],
+                ],
+                'columns' => '4',
+            ]]]];
+
         $questions = [
             ['question' => 'How long does shipping take?', 'answer' => '<p>Two to five working days.</p>'],
             ['question' => 'Can I return an item?', 'answer' => '<p>Yes, within <strong>30 days</strong>.</p>'],
