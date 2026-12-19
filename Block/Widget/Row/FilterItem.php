@@ -25,14 +25,16 @@ class FilterItem extends Rows
         ],
         'filter1' => [
             'label' => 'First filter',
-            'type' => 'rows',
+            'type' => 'row',
+            'multiple' => true,
             'source' => 'repeatable_filter1',
             'source_label' => 'title',
             'preview' => true,
         ],
         'filter2' => [
             'label' => 'Second filter',
-            'type' => 'rows',
+            'type' => 'row',
+            'multiple' => true,
             'source' => 'repeatable_filter2',
             'source_label' => 'title',
             'preview' => true,
