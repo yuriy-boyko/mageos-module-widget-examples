@@ -40,7 +40,7 @@ class Products extends AbstractWidget
     /**
      * The rows whose product exists, is enabled and visible in the catalog of this store view
      *
-     * @return list<array{product: Product, badge: string, badge_color: string}>
+     * @return list<array{product: Product, badge: string, badge_color: string, row: array<string,mixed>}>
      */
     public function getItems(): array
     {
@@ -53,7 +53,7 @@ class Products extends AbstractWidget
     /**
      * The rows whose product exists, also those the storefront doesn't show (see ProductAvailability)
      *
-     * @return list<array{product: Product, badge: string, badge_color: string}>
+     * @return list<array{product: Product, badge: string, badge_color: string, row: array<string,mixed>}>
      */
     public function getAllItems(): array
     {
@@ -68,6 +68,7 @@ class Products extends AbstractWidget
                 'product' => $product,
                 'badge' => trim((string)($row['badge'] ?? '')),
                 'badge_color' => $this->getSafeColor((string)($row['badge_color'] ?? '')),
+                'row' => $row,
             ];
         }
 

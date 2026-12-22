@@ -5,6 +5,7 @@ namespace MageOS\WidgetExamples\Console\Command;
 
 use Magento\Catalog\Model\Product\Attribute\Source\Status;
 use Magento\Catalog\Model\Product\Visibility;
+use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory as ProductCollectionFactory;
 use Magento\Cms\Api\GetPageByIdentifierInterface;
 use Magento\Cms\Api\PageRepositoryInterface;
@@ -52,6 +53,7 @@ class DemoPageCommand extends Command
      * @param DemoContent $demoContent
      * @param DemoImages $demoImages
      * @param VideoSource $videoSource
+     * @param CategoryCollectionFactory $categoryCollectionFactory
      */
     public function __construct(
         private readonly State $state,
@@ -64,7 +66,8 @@ class DemoPageCommand extends Command
         private readonly TimezoneInterface $timezone,
         private readonly DemoContent $demoContent,
         private readonly DemoImages $demoImages,
-        private readonly VideoSource $videoSource
+        private readonly VideoSource $videoSource,
+        private readonly CategoryCollectionFactory $categoryCollectionFactory
     ) {
         parent::__construct();
     }
@@ -95,7 +98,7 @@ class DemoPageCommand extends Command
                 self::OPTION_PRODUCTS,
                 null,
                 InputOption::VALUE_REQUIRED,
-                'Comma-separated SKUs for the products widget (default: five random products that can be shown)',
+                'Comma-separated SKUs for the product widgets (default: five random products that can be shown)',
                 ''
             );
     }
@@ -152,7 +155,8 @@ class DemoPageCommand extends Command
             $images,
             $this->getProductIds((string)$input->getOption(self::OPTION_PRODUCTS)),
             $videoFile,
-            $this->timezone->date()
+            $this->timezone->date(),
+            $this->getCategoryIds()
         );
         $widget = $this->widgetFactory->create();
         foreach ($sections as &$section) {
@@ -194,10 +198,10 @@ class DemoPageCommand extends Command
     }
 
     /**
-     * The products for the products widget
+     * The products for the product widgets
      *
-     * The products for the products widget: the given SKUs, or five random products that the storefront can show
-     * (enabled, visible in the catalog, in the default website, in stock, with an image)
+     * The products for the product widgets: the given SKUs in their order, or five random products that
+     * the storefront can show (enabled, visible in the catalog, in the default website, in stock, with an image)
      *
      * @param string $skus
      * @return list<int>
@@ -226,6 +230,35 @@ class DemoPageCommand extends Command
                 ->setPageSize(5);
             $collection->getSelect()->orderRand();
         }
+
+        $list = array_map('strtolower', $list);
+        $ids = [];
+        foreach ($collection->getItems() as $product) {
+            $position = array_search(strtolower((string)$product->getData('sku')), $list, true);
+            $ids[$position === false ? count($list) + count($ids) : $position] = (int)$product->getId();
+        }
+        ksort($ids);
+
+        return array_values($ids);
+    }
+
+    /**
+     * The categories for the category widgets: the first five enabled ones at the top of the default store's menu
+     *
+     * @return list<int>
+     */
+    private function getCategoryIds(): array
+    {
+        $store = $this->storeManager->getDefaultStoreView();
+        if (!$store instanceof Store) {
+            return [];
+        }
+        $collection = $this->categoryCollectionFactory->create();
+        $collection->addAttributeToFilter('parent_id', ['eq' => $store->getRootCategoryId()])
+            ->addAttributeToFilter('is_active', ['eq' => 1])
+            ->addAttributeToFilter('include_in_menu', ['eq' => 1])
+            ->setOrder('position', 'ASC')
+            ->setPageSize(5);
 
         return array_values(array_map('intval', $collection->getColumnValues('entity_id')));
     }

@@ -5,8 +5,8 @@ namespace MageOS\WidgetExamples\Model\Demo;
 
 /**
  * Illustrations for the demo page, drawn as SVG: mountains at dusk, an ocean sunset, desert dunes, an aurora night,
- * an abstract gradient and a misty forest. Vector images stay sharp at any size, need no licence and no binary files
- * in the module. The same seed always draws the same picture.
+ * an abstract gradient, a misty forest and a room with sports gear. Vector images stay sharp at any
+ * size, need no licence and no binary files in the module. The same seed always draws the same picture.
  */
 class ImageGenerator
 {
@@ -29,6 +29,7 @@ class ImageGenerator
             'slide3' => $this->aurora(1600, 900, 41),
             'slide4' => $this->abstract(1600, 900, 53),
             'slide5' => $this->forest(1600, 900, 67),
+            'room' => $this->room(1600, 1000),
         ];
     }
 
@@ -293,6 +294,76 @@ class ImageGenerator
         }
 
         return $this->svg($w, $h, $defs, $body . $this->grain($w, $h));
+    }
+
+    /**
+     * A room with sports gear, for the "shop the look" widget
+     *
+     * A bag and a bottle on a bench, an exercise ball and a foam roller. DemoContent places the dots on them.
+     *
+     * @param int $w
+     * @param int $h
+     */
+    public function room(int $w, int $h): string
+    {
+        $defs = $this->linear('wall', [[0, '#efe6da'], [1, '#e2d3c1']], 0, 0, 0, 1)
+            . $this->linear('floor', [[0, '#b98d64'], [1, '#94683f']], 0, 0, 0, 1)
+            . $this->linear('day', [[0, '#bfe3f5'], [1, '#fdf3d8']], 0, 0, 0, 1)
+            . $this->linear('wood', [[0, '#8a5a34'], [1, '#6b4224']], 0, 0, 0, 1)
+            . $this->linear('bag', [[0, '#3f4a5c'], [1, '#262e3b']], 0, 0, 0, 1)
+            . $this->linear('bottle', [[0, '#5eb8c9'], [1, '#2f8698']], 0, 0, 1, 0)
+            . '<radialGradient id="ball" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#7db3ea"/>'
+            . '<stop offset="1" stop-color="#235a9c"/></radialGradient>'
+            . $this->grainFilter();
+        $shapes = [
+            '<rect width="1600" height="720" fill="url(#wall)"/>',
+            '<rect y="720" width="1600" height="280" fill="url(#floor)"/>',
+            '<rect y="700" width="1600" height="20" fill="#f7f1e8"/>',
+            '<path d="M0 790H1600M0 880H1600" stroke="#7d5632" stroke-opacity="0.35" stroke-width="3"/>',
+            // window with hills, and its light on the floor
+            '<rect x="960" y="90" width="460" height="400" rx="6" fill="#ffffff"/>',
+            '<rect x="980" y="110" width="420" height="360" fill="url(#day)"/>',
+            '<path d="M980 400q110 -90 210 -30t210 -40v140h-420z" fill="#8fb996"/>',
+            '<path d="M1190 110v360M980 290h420" stroke="#ffffff" stroke-width="14"/>',
+            '<path d="M900 1000L1010 720H1400L1430 1000z" fill="#fff3d6" fill-opacity="0.18"/>',
+            // picture on the wall
+            '<rect x="250" y="120" width="260" height="300" fill="#ffffff" stroke="#6b4224" stroke-width="10"/>',
+            '<circle cx="410" cy="225" r="46" fill="#e9a26b"/>',
+            '<path d="M270 400V330q60 -70 120 0t100 -20v90z" fill="#5d7f73"/>',
+            // rug
+            '<ellipse cx="820" cy="890" rx="640" ry="85" fill="#dcd3e6"/>',
+            '<ellipse cx="820" cy="890" rx="570" ry="68" fill="none" stroke="#a996bf" stroke-width="6"/>',
+            // bench
+            '<path d="M200 660v200M700 660v200" stroke="#5a371d" stroke-width="28"/>',
+            '<rect x="150" y="620" width="600" height="44" rx="8" fill="url(#wood)"/>',
+            // bag on the bench
+            '<path d="M330 430q0 -90 80 -90t80 90" fill="none" stroke="#1c222c" stroke-width="16"/>',
+            '<rect x="230" y="420" width="360" height="202" rx="38" fill="url(#bag)"/>',
+            '<path d="M240 490H580" stroke="#8fa0b8" stroke-width="5" stroke-dasharray="12 8"/>',
+            '<rect x="330" y="520" width="160" height="76" rx="12" fill="#4d5a70"/>',
+            // bottle on the bench
+            '<rect x="655" y="430" width="38" height="34" rx="6" fill="#27323d"/>',
+            '<path d="M644 480q0 -20 20 -20h20q20 0 20 20v126q0 16 -16 16h-28q-16 0 -16 -16z" fill="url(#bottle)"/>',
+            '<rect x="644" y="520" width="60" height="44" fill="#ffffff" fill-opacity="0.35"/>',
+            // exercise ball
+            '<ellipse cx="1000" cy="878" rx="170" ry="24" fill="#000000" fill-opacity="0.2"/>',
+            '<circle cx="1000" cy="705" r="172" fill="url(#ball)"/>',
+            '<path d="M836 655q164 70 328 0M830 720q170 76 340 0M850 790q150 58 300 0" fill="none" '
+                . 'stroke="#1c4a82" stroke-opacity="0.5" stroke-width="5"/>',
+            // foam roller
+            '<ellipse cx="575" cy="944" rx="190" ry="16" fill="#000000" fill-opacity="0.2"/>',
+            '<path d="M430 846h290q30 0 30 48t-30 48h-290z" fill="#e2574c"/>',
+            '<path d="M500 846v96M560 846v96M620 846v96M680 846v96" stroke="#b83f36" stroke-width="8"/>',
+            '<ellipse cx="430" cy="894" rx="30" ry="48" fill="#f08a80"/>',
+            '<ellipse cx="430" cy="894" rx="13" ry="22" fill="#8f2f28"/>',
+            // plant
+            '<path d="M1450 780Q1420 600 1330 560Q1350 690 1450 780Q1440 560 1470 470Q1530 590 1460 780'
+                . 'Q1500 640 1580 610Q1570 720 1465 780z" fill="#4c8a63"/>',
+            '<path d="M1390 770h140l-20 140h-100z" fill="#d9825b"/>',
+        ];
+        $scale = sprintf('<g transform="scale(%s %s)">', $this->n($w / 1600), $this->n($h / 1000));
+
+        return $this->svg($w, $h, $defs, $scale . implode('', $shapes) . '</g>' . $this->grain($w, $h));
     }
 
     // ----------------------------------------------------------------------------------------------- drawing helpers

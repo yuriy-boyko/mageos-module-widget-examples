@@ -853,4 +853,143 @@
             </parameter>
         </parameters>
     </widget>
+    <!-- real use cases: complete widgets as a store would use them -->
+    <widget id="mageos_example_shop_the_look" class="MageOS\WidgetExamples\Block\Widget\ShopTheLook"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Shop the Look</label>
+        <description translate="true">A picture with a dot on each product, and the products in a list next to it.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/shop-the-look.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="image" xsi:type="block" required="true" visible="true" sort_order="20">
+                <label translate="true">Image</label>
+                <description translate="true">Shown whole, never cropped, so the dots stay on the products.</description>
+                <block class="MageOS\AdvancedWidget\Block\WidgetField\Image">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string">Choose Image...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+            <parameter name="alt" xsi:type="text" required="false" visible="true" sort_order="30">
+                <label translate="true">Alternative Text</label>
+            </parameter>
+            <parameter name="repeatable_products" xsi:type="block" required="false" visible="true" sort_order="40">
+                <label translate="true">Products in the picture</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\Hotspot"/>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_category_tiles" class="MageOS\WidgetExamples\Block\Widget\CategoryTiles"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Category Tiles</label>
+        <description translate="true">Categories as images with their name, e.g. for the home page.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/category-tiles.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="repeatable_categories" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Categories</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\CategoryTile"/>
+            </parameter>
+            <parameter name="columns" xsi:type="select" required="true" visible="true" sort_order="30">
+                <label translate="true">Columns (desktop)</label>
+                <options>
+                    <option name="2" value="2">
+                        <label translate="true">2</label>
+                    </option>
+                    <option name="3" value="3" selected="true">
+                        <label translate="true">3</label>
+                    </option>
+                    <option name="4" value="4">
+                        <label translate="true">4</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_testimonials" class="MageOS\WidgetExamples\Block\Widget\Testimonials"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Testimonials</label>
+        <description translate="true">What customers said, with stars, a photo and the product it is about.</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/testimonials.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="heading" xsi:type="text" required="false" visible="true" sort_order="10">
+                <label translate="true">Heading</label>
+            </parameter>
+            <parameter name="repeatable_testimonials" xsi:type="block" required="false" visible="true" sort_order="20">
+                <label translate="true">Testimonials</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\Testimonial"/>
+            </parameter>
+            <parameter name="columns" xsi:type="select" required="true" visible="true" sort_order="30">
+                <label translate="true">Columns (desktop)</label>
+                <options>
+                    <option name="1" value="1">
+                        <label translate="true">1</label>
+                    </option>
+                    <option name="2" value="2">
+                        <label translate="true">2</label>
+                    </option>
+                    <option name="3" value="3" selected="true">
+                        <label translate="true">3</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="mageos_example_benefits" class="MageOS\WidgetExamples\Block\Widget\Benefits"
+            placeholder_image="MageOS_AdvancedWidget::images/repeatable.png">
+        <label translate="true">Example: Store Benefits</label>
+        <description translate="true">A bar with icons and short texts: delivery, returns, secure payment...</description>
+        <parameters>
+            <parameter name="template" xsi:type="select" required="true" visible="false">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageOS_WidgetExamples::widget/benefits.phtml" selected="true">
+                        <label translate="true">Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="repeatable_benefits" xsi:type="block" required="false" visible="true" sort_order="10">
+                <label translate="true">Benefits</label>
+                <block class="MageOS\WidgetExamples\Block\Widget\Row\Benefit"/>
+            </parameter>
+            <parameter name="style" xsi:type="select" required="true" visible="true" sort_order="20">
+                <label translate="true">Style</label>
+                <options>
+                    <option name="plain" value="plain">
+                        <label translate="true">Plain</label>
+                    </option>
+                    <option name="boxed" value="boxed" selected="true">
+                        <label translate="true">Boxed (border and shadow)</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
 </widgets>

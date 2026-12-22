@@ -9,6 +9,16 @@ All notable changes to this module are documented in this file. The format is ba
 ### Added
 - **Filterable Grid** widget: items linked to the values of two filters with the `row` field type (`multiple`) of advanced-widget,
   filtered in the browser. Also on the demo page.
+- Four widgets for real use cases, with the row field types no example used yet: **Shop the Look** (a picture with a dot
+  per product; `validate`), **Category Tiles** (`category`, `toggle`), **Testimonials** (`visible_if`) and
+  **Store Benefits** (`source_model`, `link`). They are on the demo page, which has 28 widgets now, with an illustration
+  of a room for Shop the Look.
+- README: a "Real use cases" section, and screenshots of the new widgets and the Filterable Grid.
+
+### Changed
+- `mageos:widget-examples:demo --products` keeps the order of the SKUs.
+- `Block\Widget\Products`: the items have the fields of their row in `row`.
+- `Console\Command\DemoPageCommand` takes a category collection factory (a new last constructor argument).
 
 ## [0.1.1] - 2026-12-12
 

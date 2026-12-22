@@ -1,0 +1,39 @@
+<?php
+/**
+ * Example: Store Benefits. Rows with a select whose options come from a source model (the icons) and a link field: a
+ * page, category or product, or a typed URL.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Benefits $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$benefits = $block->getBenefits();
+if (!$benefits) {
+    return;
+}
+$style = $block->getOption('style', ['plain', 'boxed'], 'boxed');
+?>
+<ul class="mwe-benefits mwe-benefits--<?= $escaper->escapeHtmlAttr($style) ?>">
+    <?php foreach ($benefits as $benefit): ?>
+        <li class="mwe-benefit">
+            <?php if ($benefit['icon'] !== ''): ?>
+                <svg class="mwe-benefit__icon" viewBox="0 0 24 24" width="32" height="32" fill="none"
+                     stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                    <path d="<?= $escaper->escapeHtmlAttr($benefit['icon']) ?>"/>
+                </svg>
+            <?php endif; ?>
+            <span class="mwe-benefit__body">
+                <?php if ($benefit['url'] !== ''): ?>
+                    <a class="mwe-benefit__title" href="<?= $escaper->escapeUrl($benefit['url']) ?>"
+                        <?php if ($benefit['new_tab']): ?>target="_blank" rel="noopener"<?php endif; ?>
+                    ><?= $escaper->escapeHtml($benefit['title']) ?></a>
+                <?php else: ?>
+                    <strong class="mwe-benefit__title"><?= $escaper->escapeHtml($benefit['title']) ?></strong>
+                <?php endif; ?>
+                <?php if ($benefit['text'] !== ''): ?>
+                    <span class="mwe-benefit__text"><?= $escaper->escapeHtml($benefit['text']) ?></span>
+                <?php endif; ?>
+            </span>
+        </li>
+    <?php endforeach; ?>
+</ul>

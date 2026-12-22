@@ -19,10 +19,16 @@ class DemoContent
      * @param list<int> $productIds
      * @param string $videoFile URL of a video file, '' for none
      * @param \DateTimeInterface $now in the time zone of the store view
+     * @param list<int> $categoryIds
      * @return list<array{title: string, note: string, widgets: list<array{string, array<string, mixed>}>}>
      */
-    public function getSections(array $images, array $productIds, string $videoFile, \DateTimeInterface $now): array
-    {
+    public function getSections(
+        array $images,
+        array $productIds,
+        string $videoFile,
+        \DateTimeInterface $now,
+        array $categoryIds = []
+    ): array {
         $image = static fn (string $key): string => $images[$key] ?? '';
         $date = static fn (string $modify): string => \DateTimeImmutable::createFromInterface($now)->modify($modify)
             ->format('Y-m-d H:i');
@@ -252,6 +258,8 @@ class DemoContent
                 ]],
             ]];
 
+        $sections = array_merge($sections, $this->getUseCaseSections($images, $productIds, $categoryIds));
+
         $tabs = [
             ['title' => 'Description', 'content' => '<p>Tabs switch <strong>without JavaScript</strong>.</p>'],
             ['title' => 'Care', 'content' => '<ul><li>Hand wash</li><li>Dry flat</li></ul>'],
@@ -294,6 +302,94 @@ class DemoContent
                 ]],
             ] : []),
         ];
+
+        return $sections;
+    }
+
+    /**
+     * The real use cases: shop the look, category tiles, testimonials and store benefits
+     *
+     * @param array<string,string> $images
+     * @param list<int> $productIds
+     * @param list<int> $categoryIds
+     * @return list<array{title: string, note: string, widgets: list<array{string, array<string, mixed>}>}>
+     */
+    private function getUseCaseSections(array $images, array $productIds, array $categoryIds): array
+    {
+        $sections = [];
+
+        // the bag, the ball, the roller and the bottle of ImageGenerator::room()
+        $places = [['25.5', '53'], ['62.5', '66'], ['39', '89.5'], ['42', '52']];
+        $hotspots = [];
+        foreach (array_slice($productIds, 0, count($places)) as $index => $productId) {
+            $hotspots[] = ['product' => (string)$productId, 'position_x' => $places[$index][0],
+                'position_y' => $places[$index][1]];
+        }
+        if ($hotspots) {
+            $sections[] = ['title' => 'Shop the Look',
+                'note' => 'A dot on each product: choose one to see its name and price. The list has the same '
+                . 'products, in the same order. The dots are placed in percent of the image, so they stay in place at '
+                . 'any size. (The picture is an illustration: it doesn\'t show the products of the demo.)',
+                'widgets' => [[self::NS . 'ShopTheLook', [
+                    'template' => self::TEMPLATE . 'shop-the-look.phtml', 'heading' => 'Train at home',
+                    'image' => $images['room'] ?? '', 'alt' => 'A room with a bag, a bottle, a ball and a foam roller',
+                    'repeatable_products' => $hotspots,
+                ]]]];
+        }
+
+        $tiles = [];
+        foreach (array_slice($categoryIds, 0, 5) as $index => $categoryId) {
+            $tiles[] = ['category' => (string)$categoryId, 'image' => $images['slide' . ($index + 1)] ?? '',
+                'title' => '', 'text' => $index === 0 ? 'A wide tile with a short text' : '',
+                'wide' => $index === 0 ? '1' : '0'];
+        }
+        if ($tiles) {
+            $sections[] = ['title' => 'Category Tiles',
+                'note' => 'Categories picked in the category tree. The names and links come from the categories of the '
+                . 'store view; disabled categories are skipped.',
+                'widgets' => [[self::NS . 'CategoryTiles', [
+                    'template' => self::TEMPLATE . 'category-tiles.phtml', 'heading' => 'Shop by category',
+                    'repeatable_categories' => $tiles, 'columns' => '3',
+                ]]]];
+        }
+
+        $productId = (string)($productIds[0] ?? '');
+        $sections[] = ['title' => 'Testimonials',
+            'note' => 'Placeholder quotes with stars. The first one is about a product, with a link to it.',
+            'widgets' => [[self::NS . 'Testimonials', [
+                'template' => self::TEMPLATE . 'testimonials.phtml', 'heading' => 'What our customers say',
+                'repeatable_testimonials' => [
+                    ['quote' => "Sample quote: strong, light and just the right size.\nI take it everywhere.",
+                        'author' => 'Sample customer A', 'detail' => 'Verona', 'image' => '', 'rating' => '5',
+                        'has_product' => $productId !== '' ? '1' : '0', 'product' => $productId],
+                    ['quote' => 'Sample quote: ordered on Monday, delivered on Wednesday, well packed.',
+                        'author' => 'Sample customer B', 'detail' => 'Leeds', 'image' => '', 'rating' => '4',
+                        'has_product' => '0', 'product' => ''],
+                    ['quote' => 'Sample quote: support answered within the hour and changed the size for me.',
+                        'author' => 'Sample customer C', 'detail' => 'Austin', 'image' => '', 'rating' => '5',
+                        'has_product' => '0', 'product' => ''],
+                ],
+                'columns' => '3',
+            ]]]];
+
+        $category = $categoryIds ? 'category:' . $categoryIds[0] : '';
+        $sections[] = ['title' => 'Store Benefits',
+            'note' => 'A bar for the home page or below a banner. The first benefit links to a category, the others '
+            . 'have no link.',
+            'widgets' => [[self::NS . 'Benefits', [
+                'template' => self::TEMPLATE . 'benefits.phtml',
+                'repeatable_benefits' => [
+                    ['icon' => 'delivery', 'title' => 'Free delivery', 'text' => 'On orders over 50',
+                        'link' => $category],
+                    ['icon' => 'returns', 'title' => '30-day returns', 'text' => 'Changed your mind? No problem',
+                        'link' => ''],
+                    ['icon' => 'secure', 'title' => 'Secure payment', 'text' => 'Card, wallet or bank transfer',
+                        'link' => ''],
+                    ['icon' => 'support', 'title' => 'Real people', 'text' => 'Monday to Friday, 9 to 18',
+                        'link' => ''],
+                ],
+                'style' => 'boxed',
+            ]]]];
 
         return $sections;
     }

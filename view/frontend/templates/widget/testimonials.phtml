@@ -1,0 +1,54 @@
+<?php
+/**
+ * Example: Testimonials. Rows with a select (stars), a switch and a product field that shows only when the switch is
+ * on. No review markup for search engines: Google doesn't accept reviews a store publishes about itself.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\Testimonials $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$testimonials = $block->getTestimonials();
+if (!$testimonials) {
+    return;
+}
+$heading = $block->getText('heading');
+$columns = (int)$block->getOption('columns', ['1', '2', '3'], '3');
+?>
+<section class="mwe-testimonials" style="--mwe-columns: <?= (int)$columns ?>">
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <ul class="mwe-testimonials__grid">
+        <?php foreach ($testimonials as $testimonial): ?>
+            <?php $product = $testimonial['product']; ?>
+            <li class="mwe-testimonial">
+                <?php if ($testimonial['rating'] > 0): ?>
+                    <span class="mwe-testimonial__stars" role="img"
+                          aria-label="<?= $escaper->escapeHtmlAttr(__('%1 out of 5 stars', $testimonial['rating'])) ?>"
+                    ><span class="mwe-testimonial__stars-on"><?=
+                        /* @noEscape */ str_repeat('★', $testimonial['rating']) ?></span><?=
+                        /* @noEscape */ str_repeat('★', 5 - $testimonial['rating']) ?></span>
+                <?php endif; ?>
+                <blockquote class="mwe-testimonial__quote"><?=
+                    /* @noEscape */ $block->getRowText($testimonial['row'], 'quote') ?></blockquote>
+                <?php if ($product): ?>
+                    <a class="mwe-testimonial__product" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"
+                    ><?= $escaper->escapeHtml((string)$product->getName()) ?></a>
+                <?php endif; ?>
+                <div class="mwe-testimonial__author">
+                    <?php if ($testimonial['image'] !== ''): ?>
+                        <img class="mwe-testimonial__photo" src="<?= $escaper->escapeUrl($testimonial['image']) ?>"
+                             alt="" loading="lazy">
+                    <?php endif; ?>
+                    <span>
+                        <strong class="mwe-testimonial__name"><?=
+                            $escaper->escapeHtml($testimonial['author']) ?></strong>
+                        <?php if ($testimonial['detail'] !== ''): ?>
+                            <span class="mwe-testimonial__detail"><?=
+                                $escaper->escapeHtml($testimonial['detail']) ?></span>
+                        <?php endif; ?>
+                    </span>
+                </div>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>

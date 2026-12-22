@@ -12,7 +12,7 @@ class ImageGeneratorTest extends TestCase
     {
         $images = (new ImageGenerator())->all();
 
-        self::assertSame(['hero', 'slide1', 'slide2', 'slide3', 'slide4', 'slide5'], array_keys($images));
+        self::assertSame(['hero', 'slide1', 'slide2', 'slide3', 'slide4', 'slide5', 'room'], array_keys($images));
         foreach ($images as $key => $svg) {
             $xml = simplexml_load_string($svg);
             self::assertNotFalse($xml, $key);

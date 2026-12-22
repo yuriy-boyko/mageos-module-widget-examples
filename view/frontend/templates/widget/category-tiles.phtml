@@ -1,0 +1,38 @@
+<?php
+/**
+ * Example: Category Tiles. Rows with a category field: name, image and URL come from the category, so they stay right
+ * when it is renamed; disabled categories and those of other stores are skipped.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\CategoryTiles $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tiles = $block->getTiles();
+if (!$tiles) {
+    return;
+}
+$heading = $block->getText('heading');
+$columns = (int)$block->getOption('columns', ['2', '3', '4'], '3');
+?>
+<section class="mwe-tiles" style="--mwe-columns: <?= (int)$columns ?>">
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <ul class="mwe-tiles__grid">
+        <?php foreach ($tiles as $tile): ?>
+            <li class="mwe-tile<?= $tile['wide'] ? ' mwe-tile--wide' : '' ?>">
+                <a class="mwe-tile__link" href="<?= $escaper->escapeUrl($tile['url']) ?>">
+                    <?php if ($tile['image'] !== ''): ?>
+                        <img class="mwe-tile__image" src="<?= $escaper->escapeUrl($tile['image']) ?>" alt=""
+                             loading="lazy">
+                    <?php endif; ?>
+                    <span class="mwe-tile__body">
+                        <span class="mwe-tile__title"><?= $escaper->escapeHtml($tile['title']) ?></span>
+                        <?php if ($tile['text'] !== ''): ?>
+                            <span class="mwe-tile__text"><?= $escaper->escapeHtml($tile['text']) ?></span>
+                        <?php endif; ?>
+                    </span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>

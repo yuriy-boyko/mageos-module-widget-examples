@@ -1,0 +1,65 @@
+<?php
+/**
+ * Example: Shop the Look. An image with a dot per product (rows with a product field and two validated numbers). The
+ * dots are native <details> elements: they open without JavaScript (also in the stage preview), one at a time thanks to
+ * the shared name. The list next to the image has the same products, so nothing depends on finding the dots.
+ *
+ * @var \MageOS\WidgetExamples\Block\Widget\ShopTheLook $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$image = $block->getImageUrl('image');
+$hotspots = $block->getHotspots();
+if ($image === '' || !$hotspots) {
+    return;
+}
+$heading = $block->getText('heading');
+$name = $block->getElementId('look');
+?>
+<section class="mwe-look">
+    <?php if ($heading !== ''): ?>
+        <h2 class="mwe-heading"><?= $escaper->escapeHtml($heading) ?></h2>
+    <?php endif; ?>
+    <div class="mwe-look__layout">
+        <div class="mwe-look__picture">
+            <img class="mwe-look__image" src="<?= $escaper->escapeUrl($image) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr($block->getText('alt')) ?>" loading="lazy">
+            <?php foreach ($hotspots as $index => $hotspot): ?>
+                <?php
+                $product = $hotspot['product'];
+                $classes = 'mwe-look__spot mwe-look__spot--' . $hotspot['align']
+                    . ($hotspot['below'] ? ' mwe-look__spot--below' : '');
+                ?>
+                <details class="<?= $escaper->escapeHtmlAttr($classes) ?>"
+                         name="<?= $escaper->escapeHtmlAttr($name) ?>"
+                         style="left: <?= (float)$hotspot['x'] ?>%; top: <?= (float)$hotspot['y'] ?>%">
+                    <summary class="mwe-look__dot">
+                        <span aria-hidden="true"><?= (int)$index + 1 ?></span>
+                        <span class="mwe-visually-hidden"><?=
+                            $escaper->escapeHtml((string)$product->getName()) ?></span>
+                    </summary>
+                    <div class="mwe-look__card">
+                        <a class="mwe-look__name" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"
+                        ><?= $escaper->escapeHtml((string)$product->getName()) ?></a>
+                        <span class="mwe-look__price"><?= $escaper->escapeHtml($block->getPrice($product)) ?></span>
+                    </div>
+                </details>
+            <?php endforeach; ?>
+        </div>
+        <ol class="mwe-look__list">
+            <?php foreach ($hotspots as $index => $hotspot): ?>
+                <?php $product = $hotspot['product']; ?>
+                <li class="mwe-look__item">
+                    <span class="mwe-look__number" aria-hidden="true"><?= (int)$index + 1 ?></span>
+                    <img class="mwe-look__thumb"
+                         src="<?= $escaper->escapeUrl((string)$product->getData('mageos_small_image')) ?>"
+                         alt="" loading="lazy">
+                    <span class="mwe-look__info">
+                        <a class="mwe-look__name" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"
+                        ><?= $escaper->escapeHtml((string)$product->getName()) ?></a>
+                        <span class="mwe-look__price"><?= $escaper->escapeHtml($block->getPrice($product)) ?></span>
+                    </span>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+</section>

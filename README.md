@@ -2,7 +2,8 @@
 
 Example CMS widgets built with [mage-os/module-advanced-widget](https://github.com/mage-os/module-advanced-widget) and
 [mage-os/module-page-builder-widget](https://github.com/mage-os/module-page-builder-widget): a hero banner, two
-sliders, a video, cards, an FAQ, a product list and a countdown, plus four widgets that show the stage preview
+sliders, a video, cards, an FAQ, a product list and a countdown, four real use cases (shop the look, category tiles,
+testimonials, store benefits), and four widgets that show the stage preview
 options of page-builder-widget (tabs, an announcement bar, a scheduled banner and a product showcase).
 
 The module has two jobs:
@@ -20,18 +21,30 @@ Tailwind, RequireJS or jQuery, and no theme build step.
 
 ![Hero banners with layout, colour and overlay options](docs/images/banner.webp)
 
+![Shop the look: sell what is in the picture](docs/images/shop-the-look.webp)
+
+![Category tiles for the home page](docs/images/category-tiles.webp)
+
 ![The same widgets on Hyvä and Luma](docs/images/themes.webp)
 
 ![Page Builder shows the real widget, not a placeholder](docs/images/page-builder.webp)
 
 <details>
-<summary><strong>More screenshots</strong> (11)</summary>
+<summary><strong>More screenshots</strong> (15)</summary>
+
+![Customer quotes with stars and the product](docs/images/testimonials.webp)
+
+![Delivery, returns and payment at a glance](docs/images/benefits.webp)
+
+![Pick the products and place their dots](docs/images/shop-the-look-form.webp)
 
 ![Sliders with captions, buttons and autoplay](docs/images/slider.webp)
 
 ![On phones every slide turns into a card](docs/images/phone.webp)
 
 ![Cards with images, rich text and links](docs/images/cards.webp)
+
+![A grid that visitors filter themselves](docs/images/filter-grid.webp)
 
 ![YouTube and Vimeo load only when visitors press play](docs/images/video.webp)
 
@@ -74,6 +87,19 @@ CI (compile, coding standard, PHPStan, unit tests).
 Editors find them in Page Builder's **CMS Widget** element and in the editor's "Insert Widget" dialog, under
 "Example: ...".
 
+### Real use cases
+
+Complete widgets for the jobs stores ask for most, each built on field types the basic examples don't use:
+
+| Widget | Use it for | What it shows the developer |
+| --- | --- | --- |
+| **Shop the Look** | A photo of a room or an outfit with a numbered dot on each product, and the same products in a list | A `product` field with two numbers checked by **`validate`** (0 to 100, with an own message) and checked again in the block; dots as native `<details>`, no JavaScript |
+| **Category Tiles** | The main categories on the home page, as images with their name | The **`category`** field and `ViewModel\CategoryData`: name, image and link come from the category, disabled ones are skipped; a **`toggle`** for wide tiles |
+| **Testimonials** | Customer quotes with stars, a photo and the product they are about | **`visible_if`**: the product field shows only when the "About a product" switch is on; `textarea` rows with `getRowText()` |
+| **Store Benefits** | A bar with icons: free delivery, returns, secure payment, support | A `select` with a **`source_model`** (`Model\BenefitIcons`), the **`link`** field and `ViewModel\LinkData` (page, category, product or URL, new tab) |
+
+### Building blocks
+
 | Widget | What it shows | What it exercises |
 | --- | --- | --- |
 | **Hero Banner** | Image (another one for phones), heading, text and button, with position, text colour, overlay and height options | `Image` and `TextArea` fields, Title separators, select parameters, `getPreparedUrl()` links |
@@ -92,10 +118,10 @@ Editors find them in Page Builder's **CMS Widget** element and in the editor's "
 
 ## 🖥 Demo page
 
-One command creates a CMS page with every widget in its main variants (24 widgets: banner positions and colours,
+One command creates a CMS page with every widget in its main variants (28 widgets: banner positions and colours,
 both sliders with different layouts, YouTube and Vimeo, boxed and plain cards, a filterable
 grid, both FAQ modes, products, running and
-finished countdowns, and the preview option widgets: tabs, an inline and a fixed announcement bar, a current and a
+finished countdowns, the four real use cases, and the preview option widgets: tabs, an inline and a fixed announcement bar, a current and a
 future scheduled banner, a product showcase), each group with a heading and a note on what to look at:
 
 ```
@@ -106,12 +132,12 @@ bin/magento mageos:widget-examples:demo
 | --- | --- |
 | `--identifier=<url-key>` | URL key of the page (default `widget-examples`). Running the command again updates the page. |
 | `--video-file=<url>` | Adds the video file variants (with controls, and as a background video), e.g. `--video-file=/media/video/intro.mp4` |
-| `--products=<sku,sku>` | Products for the products widget (default: five random products the store can show: enabled, visible in the catalog, in stock, with an image) |
+| `--products=<sku,sku>` | Products for the product widgets, in this order (default: five random products the store can show: enabled, visible in the catalog, in stock, with an image). The first four are the dots of Shop the Look, whose picture has a bag, a ball, a foam roller and a bottle. |
 | `--remove` | Deletes the page and its images |
 
 The page is built like Page Builder saves it, so it can be opened and edited in Page Builder too, and all previews
 show in the stage. The images are illustrations drawn by the module (`Model/Demo/ImageGenerator.php`: mountains at
-dusk, an ocean sunset, dunes, an aurora, an abstract gradient and a misty forest), written as SVG files to
+dusk, an ocean sunset, dunes, an aurora, an abstract gradient, a misty forest and a room with sports gear), written as SVG files to
 `pub/media/wysiwyg/mageos_widget_examples`, so the demo needs no sample data and no image licences. When the media
 gallery modules are installed, the images are also registered in the media gallery (so Magento can link them to the
 page), and `--remove` deletes them there too.
@@ -125,7 +151,7 @@ Page Builder shows each widget as the storefront renders it, with the theme of t
   JavaScript. The arrows and dots are rendered on the server; the script only makes them work.
 - **Video** uses a preview template (`video-preview.phtml`): the stage shows the poster and what will play, and makes
   no request to YouTube or Vimeo.
-- **FAQ** uses `<details>`, which works without scripts.
+- **FAQ** and **Shop the Look** use `<details>`, which works without scripts.
 - **Countdown** declares its own script as the `js` preview option, so the time keeps running in the stage.
 
 The preview options are the data of a hidden `pagebuilder_preview` parameter in `etc/widget.xml`, which uses
@@ -154,6 +180,7 @@ Block/Widget/<Widget>.php          one block class per widget (Magento identifie
 Block/Widget/Row/<Row>.php         the fields of each repeatable row (Rows subclasses)
 Block/Widget/ScheduledBannerPreview.php  the stage block of the scheduled banner (block preview option)
 ViewModel/ProductAvailability.php  why a product isn't shown in the store view (products widgets, objects preview option)
+Model/BenefitIcons.php             the icons of the store benefits: options of a select field and their SVG paths
 Model/VideoSource.php              YouTube / Vimeo / file URL parsing, embed and thumbnail URLs
 Model/Demo/, Console/Command/      the demo page command (bin/magento mageos:widget-examples:demo)
 etc/widget.xml                     the widgets, their parameters and preview options
@@ -208,6 +235,9 @@ They are small; a store that uses only some widgets can remove the others' files
 ## ⚠️ Limitations
 
 - The sliders are left-to-right only (no RTL).
+- Shop the Look: the dots are placed with numbers, not by clicking on the picture.
+- Testimonials are typed in by the editor, not read from Magento's product reviews, and have no review markup for search
+  engines (Google doesn't accept reviews a store publishes about itself). Publish only what customers really said.
 - The countdown shown by the server is the time left when the page was built; on a page from the full page cache the
   script corrects it at once (without JavaScript the cached value stays).
 - A scheduled banner starts or stops showing on a page from the full page cache only when that page's cache is cleaned
@@ -249,7 +279,7 @@ page is then created and removed as usual, only without media gallery entries fo
 
 ## 🧪 Tests
 
-Unit tests are in `Test/Unit` (video URL parsing, the parameter helpers, the filterable grid, the demo page content and images). Run them
+Unit tests are in `Test/Unit` (video URL parsing, the parameter helpers, the filterable grid, the real use cases, the demo page content and images). Run them
 with Magento's unit test configuration:
 
 ```

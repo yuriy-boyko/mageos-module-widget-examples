@@ -21,7 +21,8 @@ class DemoContentTest extends TestCase
 
     public function testSectionsCoverEveryWidget(): void
     {
-        $sections = (new DemoContent())->getSections(['hero' => '/media/a.jpg'], [1, 2], '', new \DateTimeImmutable());
+        $now = new \DateTimeImmutable();
+        $sections = (new DemoContent())->getSections(['hero' => '/media/a.jpg'], [1, 2], '', $now, [3]);
         $types = [];
         foreach ($sections as $section) {
             foreach ($section['widgets'] as [$type]) {
@@ -29,11 +30,13 @@ class DemoContentTest extends TestCase
             }
         }
 
-        self::assertCount(13, $types);
+        self::assertCount(17, $types);
         $withFile = (new DemoContent())->getSections([], [], 'https://example.com/a.mp4', new \DateTimeImmutable());
         $videos = array_values(array_filter($withFile, static fn (array $s): bool => $s['title'] === 'Video'))[0];
         self::assertCount(4, $videos['widgets']);
         self::assertEmpty(array_filter($withFile, static fn (array $s): bool => $s['title'] === 'Products'));
+        // without products and categories, the widgets that need them are left out
+        self::assertSame([], array_intersect(['Shop the Look', 'Category Tiles'], array_column($withFile, 'title')));
     }
 
     public function testPageBuilderMarkupEscapesTitles(): void
